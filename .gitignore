@@ -10,7 +10,8 @@ dist/
 .env
 .claude/
 .vscode/
-data/
+/data/
+docs/plans/
 
 # Tool caches
 .pytest_cache/
@@ -20,8 +21,8 @@ data/
 htmlcov/
 
 # Data (folder kept, contents ignored)
-data/*
-!data/.gitkeep
+/data/*
+!/data/.gitkeep
 
 # OS / editor
 .DS_Store

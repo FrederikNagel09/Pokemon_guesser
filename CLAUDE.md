@@ -3,9 +3,11 @@
 This application is a small pokemon guesser game. It uses PokéAPI (pokeapi.co)
 
 ## Commands
-- Run: `make run`
-- Full check (lint, format, types, tests): `make check`
-- Tests only: `pytest`
+- Run (serves the web app on :8000): `make run`
+- Fetch data from PokéAPI: `make data`
+- Full check (lint, format, types, Python + JS tests): `make check`
+- Python tests only: `pytest`
+- JS tests only: `node --test web/tests/`
 
 ## Structure
 - `src/` - source code (entry point: `src/main.py`)

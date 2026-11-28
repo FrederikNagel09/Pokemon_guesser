@@ -1,6 +1,9 @@
-.PHONY: run check fix
+.PHONY: run data check fix
 
 run:
+	python -m http.server 8000 -d web
+
+data:
 	python src/main.py
 
 check:
@@ -9,6 +12,7 @@ check:
 	ruff format --check .
 	mypy src
 	pytest
+	node --test web/tests/
 
 fix:
 	ruff format .
