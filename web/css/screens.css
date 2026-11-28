@@ -98,3 +98,57 @@
 [data-screen="game"][data-format="ft"]:not([hidden]) {
   grid-template-rows: minmax(48px, auto) minmax(0, 1fr) auto;
 }
+
+/* Results and leaderboard: header, optional summary, panel that fills the rest (rows shrink, no scroll) */
+[data-screen="results"]:not([hidden]),
+[data-screen="leaderboard"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.page-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.page-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-panel > .leaderboard {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results-summary {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.results-summary p {
+  margin: 0;
+}
+
+.results-level {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.results-score {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}

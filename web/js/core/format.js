@@ -11,3 +11,13 @@ export function formatTime(ms) {
   const pad = (n) => String(n).padStart(2, "0");
   return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
+
+/**
+ * Build the results score line.
+ * @param {{correct: number, total: number, timeMs: number}} entry Saved entry.
+ * @param {number} rank 1-based placement.
+ * @returns {string} E.g. "Your score: 70/151 · 12:34 · #4".
+ */
+export function scoreLine({ correct, total, timeMs }, rank) {
+  return `Your score: ${correct}/${total} · ${formatTime(timeMs)} · #${rank}`;
+}

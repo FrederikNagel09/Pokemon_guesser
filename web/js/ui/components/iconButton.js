@@ -21,3 +21,12 @@ export function trophyIcon() {
 export function iconButton({ label, icon, onClick }) {
   return el("button", { class: "icon-btn", type: "button", "aria-label": label, onClick }, [icon]);
 }
+
+/**
+ * Build a close (✕) icon.
+ * @returns {SVGElement} Decorative <svg> element.
+ */
+export function closeIcon() {
+  const attrs = { fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round" };
+  return svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, "aria-hidden": "true", focusable: "false", ...attrs }, [svg("path", { d: "M6 6l12 12M18 6L6 18" })]);
+}
