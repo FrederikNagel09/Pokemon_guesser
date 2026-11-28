@@ -1,0 +1,5 @@
+/* Game screen: topbar / image / answers = 10 / 50 / 40 % */
+[data-screen="game"]:not([hidden]) {
+  display: grid;
+  grid-template-rows: 10fr 50fr 40fr;
+}

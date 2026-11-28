@@ -1,0 +1,164 @@
+/* Buttons */
+.btn {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--color-success);
+  border-color: var(--color-black);
+  color: #fff;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Topbar: three zones plus the close button */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Radio card: native radio hidden, the label is the card */
+.choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.choice-card input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+.choice-card:has(input:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.choice-card--correct {
+  border-color: var(--color-success);
+  background: var(--color-success);
+}
+
+.choice-card--wrong {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tab {
+  flex: 1;
+  padding: var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+/* Leaderboard rows shrink to fit (flex) so 11 rows never scroll */
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+}
+
+.leaderboard-row {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.leaderboard-row--own {
+  background: var(--color-success);
+}
+
+/* Dialog */
+.dialog {
+  width: min(90vw, 360px);
+  padding: var(--space-5);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Square image frame with a 4x4 mask grid on top */
+.tile-image {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tile-image__mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+}
+
+.tile-image__tile--hidden {
+  background: var(--color-bg);
+}
