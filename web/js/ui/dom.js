@@ -27,3 +27,19 @@ export function el(tag, attrs = {}, children = []) {
 export function clear(node) {
   node.replaceChildren();
 }
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/**
+ * Create an SVG element (no innerHTML).
+ * @param {string} tag SVG tag name.
+ * @param {Record<string, string|number>} [attrs] Attributes set via setAttribute.
+ * @param {Element[]} [children] Child SVG elements.
+ * @returns {SVGElement} The new element.
+ */
+export function svg(tag, attrs = {}, children = []) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  node.append(...children);
+  return node;
+}

@@ -1,6 +1,6 @@
 # Web-app (`web/`)
 
-Status: trin 5 implementeret (designsystem, app-skal, router, `config.js`, al core-logik og alle services). UI-skærme og -komponenter (trin 6–10) er planlagt.
+Status: trin 6 implementeret (designsystem, app-skal, router, `config.js`, core-logik, services og startside). Øvrige skærme og komponenter (trin 7–10) er planlagt.
 
 ## Principper
 Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relative stier overalt (Pages serverer under `/<repo>/`). Ingen `innerHTML` med data: DOM bygges via `ui/dom.js`.
@@ -9,7 +9,7 @@ Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relati
 - **`js/config.js`:** eneste kilde til sværhedsgrader, formater, feedback-tider, leaderboard-grænse, navnelængde og storage-nøgler.
 - **`js/core/`:** ren logik uden DOM: `random`, `masks`, `choices`, `search`, `session`, `ranking`, `format`. Testes med `node --test` i `web/tests/`.
 - **`js/services/`:** `data.js` (indlæser gen-JSON), `storage.js` (leaderboard og sidste navn i `localStorage`, tåler fejl), `timer.js` (pause/resume).
-- **`js/ui/`:** `router.js` (`createRouter(root, screens, ctx)`; skærme eksporterer `mount`/`unmount`), `dom.js` (`el`, `clear`), `viewport.js` (`trackViewport`: sætter `--app-height` fra `visualViewport`), `screens/` (start, game, results, leaderboard) og `components/` (pokeball, topbar, tileImage, answerChoices, answerSearch, leaderboardList, difficultyTabs, nameDialog, iconButton).
+- **`js/ui/`:** `router.js` (`createRouter(root, screens, ctx)`; skærme eksporterer `mount`/`unmount`), `dom.js` (`el`, `svg`, `clear`), `viewport.js` (`trackViewport`: sætter `--app-height` fra `visualViewport`), `screens/` (start, game, results, leaderboard) og `components/` (pokeball, topbar, tileImage, answerChoices, answerSearch, leaderboardList, difficultyTabs, nameDialog, iconButton).
 - **`css/`:** `tokens.css`, `base.css`, `components.css`, `screens.css`.
 
 ## Implementeringsnoter (trin 4–5)
@@ -19,6 +19,10 @@ Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relati
 - `storage.js`: `createStorage(backend?)` slår `localStorage` op først ved brug og sluger alle fejl. Ugyldige entries (ikke-objekter) filtreres fra. `requestPersistence()` returnerer `false` uden `navigator.storage`.
 - `timer.js`: `start()` nulstiller, `stop` er det samme som `pause`.
 - `main.js` kalder `requestPersistence()` og giver routeren `ctx = { pokemon, storage }`.
+
+## Implementeringsnoter (trin 6)
+- `screens/start.js`: header (pokéball, tre-linjers titel, trofæknap → `leaderboard`) og en `<form>` med to radio-fieldsets bygget ud fra `DIFFICULTIES`/`FORMATS`. Første option er valgt (Easy/MC). Submit kalder `router.show('game', { difficulty, format })`.
+- `components/pokeball.js` (`pokeball(size)`) og `components/iconButton.js` (`iconButton({label, icon, onClick})`, `trophyIcon()`) bygger SVG via `dom.svg`.
 
 ## Interfaces
 Detaljerede signaturer står i `docs/plans/implementation_plan.md` (afsnit "Modul-interfaces"). Opdatér denne fil, når de ændres under implementeringen.
@@ -32,7 +36,7 @@ Detaljerede signaturer står i `docs/plans/implementation_plan.md` (afsnit "Modu
 Data fra `web/data/gen1.json` (se [data_fetcher.md](data_fetcher.md)).
 
 ## Bootstrap (`main.js`)
-Starter `trackViewport()`, indlæser gen 1 via `loadGeneration` og opretter routeren med `ctx = { pokemon, storage }`. Fejler indlæsningen, vises "Could not load Pokémon data". Indtil trin 6–10 er skærmene midlertidige placeholders defineret i `main.js`, der kun skifter til næste skærm.
+Starter `trackViewport()`, indlæser gen 1 via `loadGeneration` og opretter routeren med `ctx = { pokemon, storage }`. Fejler indlæsningen, vises "Could not load Pokémon data". Startsiden er ægte; indtil trin 7–10 er de øvrige skærme midlertidige placeholders defineret i `main.js`, der kun skifter til næste skærm.
 
 ## CSS
 `tokens.css` (custom properties), `base.css` (reset, `#app` med `--app-height` og safe-area-padding, ingen scroll), `components.css` (btn, icon-btn, topbar, choice-card, tabs, leaderboard-row, dialog, tile-image), `screens.css` (spilskærmens 10/50/40-grid).
