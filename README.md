@@ -1,6 +1,6 @@
-# project_name
+# Pokemon Guessing APP
 
-[INSERT PROJECT DESCRIPTION HERE]
+This application is a small pokemon guesser game.
 
 ## Setup
 

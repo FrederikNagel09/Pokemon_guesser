@@ -8,6 +8,9 @@ dist/
 # Environments and secrets
 .venv/
 .env
+.claude/
+.vscode/
+data/
 
 # Tool caches
 .pytest_cache/

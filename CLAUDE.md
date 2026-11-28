@@ -1,6 +1,6 @@
 # Project
 
-One-line description of the project. <!-- fill in per project -->
+This application is a small pokemon guesser game. It uses PokéAPI (pokeapi.co)
 
 ## Commands
 - Run: `make run`
