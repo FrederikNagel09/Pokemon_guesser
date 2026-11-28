@@ -21,4 +21,4 @@ jobs:
       - run: ruff format --check .
       - run: mypy src
       - run: pytest --cov
-      - run: node --test web/tests/
+      - run: node --test 'web/tests/*.test.js'

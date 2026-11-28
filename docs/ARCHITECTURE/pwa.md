@@ -9,7 +9,7 @@ Status: bygget (trin 11).
 - `web/js/main.js` registrerer service workeren (kun https/localhost).
 - `scripts/make_icons.py`: tegner en pokéball (rød/hvid/sort på `#1e1e1e`, 2×2 supersampling) og skriver `web/assets/icons/icon-{180,192,512}.png` med stdlib (zlib/struct). Kør `python scripts/make_icons.py`.
 - `.github/workflows/pages.yml`: ved push til `main` uploades `web/` og deployes til GitHub Pages.
-- `.github/workflows/ci.yml`: Python-checks og `node --test web/tests/` (Node 22).
+- `.github/workflows/ci.yml`: Python-checks og `node --test 'web/tests/*.test.js'` (Node 22; en mappe som argument virker kun på nyere Node).
 
 ## Tests
 - `tests/test_make_icons.py`: gyldig PNG, størrelse og farver.

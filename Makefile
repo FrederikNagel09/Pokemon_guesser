@@ -12,7 +12,7 @@ check:
 	ruff format --check .
 	mypy src
 	pytest
-	node --test web/tests/
+	node --test 'web/tests/*.test.js'
 
 fix:
 	ruff format .
