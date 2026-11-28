@@ -1,4 +1,5 @@
 import { loadGeneration } from "./services/data.js";
+import { createStorage, requestPersistence } from "./services/storage.js";
 import { el } from "./ui/dom.js";
 import { createRouter } from "./ui/router.js";
 import { trackViewport } from "./ui/viewport.js";
@@ -27,10 +28,11 @@ function placeholderScreen(name, next) {
 async function boot() {
   const app = document.getElementById("app");
   trackViewport();
+  requestPersistence();
   try {
     const pokemon = await loadGeneration(1);
     const screens = Object.fromEntries(SCREEN_NAMES.map((name, i) => [name, placeholderScreen(name, SCREEN_NAMES[(i + 1) % SCREEN_NAMES.length])]));
-    createRouter(app, screens, { pokemon }).show("start");
+    createRouter(app, screens, { pokemon, storage: createStorage() }).show("start");
   } catch {
     app.replaceChildren(el("div", { class: "state-message", text: "Could not load Pokémon data" }));
   }
