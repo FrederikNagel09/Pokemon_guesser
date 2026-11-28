@@ -43,3 +43,13 @@ test("free text rounds have no choices; mask follows difficulty", () => {
 test("unknown slug throws", () => {
   assert.throws(() => make().answer("missingno"));
 });
+
+test("upcoming is the next round's Pokémon, null on the last round", () => {
+  const s = make();
+  assert.equal(s.upcoming.slug, s.order[1].slug);
+  while (s.index < s.order.length - 1) {
+    s.answer(s.round.pokemon.slug);
+    s.next();
+  }
+  assert.equal(s.upcoming, null);
+});

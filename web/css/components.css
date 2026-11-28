@@ -162,3 +162,88 @@
 .tile-image__tile--hidden {
   background: var(--color-bg);
 }
+
+/* Multiple choice: 2x2 grid */
+.choices {
+  height: 100%;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.choice-btn {
+  min-width: 0;
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: center;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-btn:disabled:not(.choice-card--correct):not(.choice-card--wrong) {
+  opacity: 0.5;
+}
+
+/* Free text: input, fixed-height suggestion area (no layout jumps), feedback note */
+.search {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.search__input {
+  height: 48px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 16px; /* >= 16px stops iOS zooming on focus */
+}
+
+.search__input--correct {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.search__input--wrong {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.search__list {
+  height: 180px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.search__option {
+  flex: 0 0 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.search__option[aria-selected="true"] {
+  background: var(--color-surface-2);
+  outline: 1px solid var(--color-text);
+}
+
+.search__note {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  color: var(--color-success);
+  text-align: center;
+}

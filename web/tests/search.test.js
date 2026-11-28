@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { damerauLevenshtein, normalize, searchNames } from "../js/core/search.js";
+import { damerauLevenshtein, moveIndex, normalize, searchNames } from "../js/core/search.js";
 import { loadPokemon } from "./helpers.js";
 
 const all = loadPokemon();
@@ -45,4 +45,12 @@ test("typos and punctuation variants", () => {
 test("limit respected", () => {
   assert.ok(names("a", 5).length === 0);
   assert.ok(names("ch").length <= 5);
+});
+
+test("moveIndex wraps and handles empty lists", () => {
+  assert.equal(moveIndex(0, 3, 1), 1);
+  assert.equal(moveIndex(2, 3, 1), 0);
+  assert.equal(moveIndex(0, 3, -1), 2);
+  assert.equal(moveIndex(-1, 3, 1), 0);
+  assert.equal(moveIndex(0, 0, 1), -1);
 });

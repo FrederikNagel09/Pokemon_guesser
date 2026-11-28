@@ -1,6 +1,6 @@
 # Web-app (`web/`)
 
-Status: trin 6 implementeret (designsystem, app-skal, router, `config.js`, core-logik, services og startside). Øvrige skærme og komponenter (trin 7–10) er planlagt.
+Status: trin 8 implementeret (designsystem, app-skal, router, core-logik, services, startside og spilskærm med MC og FT). Navnedialog, slutskærm og leaderboard (trin 9–10) er planlagt.
 
 ## Principper
 Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relative stier overalt (Pages serverer under `/<repo>/`). Ingen `innerHTML` med data: DOM bygges via `ui/dom.js`.
@@ -23,6 +23,13 @@ Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relati
 ## Implementeringsnoter (trin 6)
 - `screens/start.js`: header (pokéball, tre-linjers titel, trofæknap → `leaderboard`) og en `<form>` med to radio-fieldsets bygget ud fra `DIFFICULTIES`/`FORMATS`. Første option er valgt (Easy/MC). Submit kalder `router.show('game', { difficulty, format })`.
 - `components/pokeball.js` (`pokeball(size)`) og `components/iconButton.js` (`iconButton({label, icon, onClick})`, `trophyIcon()`) bygger SVG via `dom.svg`.
+
+## Implementeringsnoter (trin 7–8)
+- `screens/game.js`: opretter `GameSession`, timer og komponenter. Flow: `answer` → topbar → `tile.reveal()` → `setTimeout(FEEDBACK_MS)` → `next()`. Dobbeltsvar under feedback ignoreres. `unmount` rydder timeout, topbar-interval og timer. Indtil trin 9 går [x] direkte til `start`, og slut går til `results` uden dialog/gem.
+- `answerChoices` og `answerSearch` har samme kontrakt: `reset(round)` og `showFeedback({ correct, answer, target })`; svar rapporteres via `onAnswer(slug)`.
+- `answerSearch`: combobox + `role="listbox"` med `aria-activedescendant`. Første forslag er markeret; pil op/ned (`moveIndex` i `search.js`) og Enter. `readOnly` under feedback. Forslag-området har fast højde, så layoutet ikke hopper. Forkert svar viser "It was {Name}" i `.search__note`.
+- FT-layout: `[data-format="ft"]` bruger rækker `auto / 1fr / auto` (ikke 10/50/40), så billedet krymper, når tastaturet åbner.
+- `topbar.js` poller `timer.elapsedMs()` hvert 250 ms. `tileImage.js`: `render`, `reveal`, `preload`. `GameSession.upcoming` giver næste pokémon til preload.
 
 ## Interfaces
 Detaljerede signaturer står i `docs/plans/implementation_plan.md` (afsnit "Modul-interfaces"). Opdatér denne fil, når de ændres under implementeringen.

@@ -80,3 +80,21 @@
   align-self: center;
   min-width: 200px;
 }
+
+/* Game: image centred in its row, answers fill the bottom row */
+.game-image {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+}
+
+.game-answers {
+  min-height: 0;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+/* Free text: answers take their natural height so the image row shrinks when the keyboard opens */
+[data-screen="game"][data-format="ft"]:not([hidden]) {
+  grid-template-rows: minmax(48px, auto) minmax(0, 1fr) auto;
+}

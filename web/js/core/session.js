@@ -70,6 +70,11 @@ export class GameSession {
     return this.current !== null;
   }
 
+  /** @returns {object|null} The Pokémon of the next round (for image preloading), null on the last round. */
+  get upcoming() {
+    return this.order[this.index + 1] ?? null;
+  }
+
   /** @returns {{correct: number, answered: number, total: number}} Current counts. */
   get stats() {
     return { correct: this.correct, answered: this.answeredCount, total: this.order.length };

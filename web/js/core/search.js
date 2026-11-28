@@ -60,3 +60,15 @@ export function searchNames(query, allPokemon, limit = 5) {
   fuzzy.sort((x, y) => x.dist - y.dist || byName(x, y));
   return [...prefix.sort(byName), ...substring.sort(byName), ...fuzzy].slice(0, limit).map((x) => x.p);
 }
+
+/**
+ * Move a list selection by one step, wrapping around.
+ * @param {number} current Current index (-1 for none).
+ * @param {number} count Number of items.
+ * @param {number} delta +1 for down, -1 for up.
+ * @returns {number} New index, or -1 when the list is empty.
+ */
+export function moveIndex(current, count, delta) {
+  if (count === 0) return -1;
+  return (current + delta + count) % count;
+}
