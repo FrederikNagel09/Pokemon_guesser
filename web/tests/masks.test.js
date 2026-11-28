@@ -29,13 +29,19 @@ test("hard shows 4 unique non-corner tiles", () => {
   }
 });
 
-test("extreme shows 1 non-corner tile", () => {
+test("extreme shows 2 adjacent non-corner tiles", () => {
   const rng = createRng(4);
-  for (let i = 0; i < 100; i++) {
+  const seen = new Set();
+  for (let i = 0; i < 300; i++) {
     const tiles = visibleTiles("extreme", rng);
-    assert.equal(tiles.size, 1);
-    assert.ok(!CORNERS.includes([...tiles][0]));
+    assert.equal(tiles.size, 2);
+    const [a, b] = [...tiles].sort((x, y) => x - y);
+    assert.ok(!CORNERS.includes(a) && !CORNERS.includes(b));
+    const sameRow = Math.floor(a / 4) === Math.floor(b / 4) && b - a === 1;
+    assert.ok(sameRow || b - a === 4, `${a},${b} not adjacent`);
+    seen.add(`${a},${b}`);
   }
+  assert.equal(seen.size, 16); // 24 adjacent pairs minus the 8 touching a corner
 });
 
 test("unknown difficulty throws", () => {

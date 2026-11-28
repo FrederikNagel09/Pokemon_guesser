@@ -26,7 +26,7 @@ GitHub Pages (Actions-workflow) ──▶ Safari på iPhone ──▶ "Add to Ho
 | # | Emne | Beslutning |
 |---|---|---|
 | 1 | Leaderboard | Gemmes lokalt (`localStorage`). `navigator.storage.persist()` kaldes ved opstart. |
-| 2 | Billedmasker | 4×4-grid. Hjørnerne (0, 3, 12, 15) kan aldrig vælges i Hard/Extreme. |
+| 2 | Billedmasker | 4×4-grid. Hjørnerne (0, 3, 12, 15) kan aldrig vælges i Hard/Extreme. Extreme viser to tilstødende felter (16 mulige par). |
 | 3 | Free text | Søgefelt med forslagsliste. Man vælger et navn fra listen. |
 | 4 | Navn | Navnedialog ved gem. Udfyldt med sidst brugte navn. |
 | 5 | Afbrydelse | [x] i topbaren. Afbrudt session tæller med. Placering: antal rigtige, så tid. Derefter startsiden. |

@@ -13,11 +13,15 @@ function row(entry, highlightId) {
   const tag = FORMATS.find((f) => f.id === entry.format)?.tag ?? "";
   const own = entry.id === highlightId;
   return el("li", { class: `leaderboard-row${own ? " leaderboard-row--own" : ""}`, "aria-current": own ? "true" : null }, [
-    el("span", { class: "leaderboard-row__rank", text: `#${entry.rank}` }),
-    el("span", { class: "leaderboard-row__name", text: entry.name }),
-    el("span", { text: `${entry.correct}/${entry.total}` }),
-    el("span", { text: formatTime(entry.timeMs) }),
-    el("span", { class: "leaderboard-row__tag", text: tag }),
+    el("span", { class: "leaderboard-row__start" }, [
+      el("span", { class: `leaderboard-row__rank${entry.rank <= 3 ? ` leaderboard-row__rank--${entry.rank}` : ""}`, text: `#${entry.rank}` }),
+      el("span", { class: "leaderboard-row__name", text: entry.name }),
+    ]),
+    el("span", { class: "leaderboard-row__score", text: `${entry.correct}/${entry.total}` }),
+    el("span", { class: "leaderboard-row__end" }, [
+      el("span", { text: formatTime(entry.timeMs) }),
+      el("span", { class: "leaderboard-row__tag", text: tag }),
+    ]),
   ]);
 }
 

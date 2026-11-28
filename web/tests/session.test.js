@@ -37,7 +37,7 @@ test("double answer throws; next before answer throws", () => {
 test("free text rounds have no choices; mask follows difficulty", () => {
   const s = make("ft", "extreme");
   assert.equal(s.round.choices, null);
-  assert.equal(s.round.mask.size, 1);
+  assert.equal(s.round.mask.size, 2);
 });
 
 test("unknown slug throws", () => {

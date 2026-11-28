@@ -36,7 +36,7 @@ Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relati
 - `nameDialog.js`: `showNameDialog({ title, confirmLabel, cancelLabel?, askName?, initialName? })` → `Promise<string|null>` (navn, `""` uden `askName`, `null` ved annullér). Uden `cancelLabel` kan dialogen ikke lukkes med Escape. Tom/blank navn afvises.
 - `game.js`: [x] pauser timer og feedback-timeout (resterende tid gemmes og genoptages ved "Resume"). m > 0: "Save & quit" gemmer og går til `start`; m = 0: "Quit" gemmer intet. Ved slut: dialog "Game over" (kun "Save") → gem → `results` med `{ entryId, difficulty, entry }`. `entry` er fallback, hvis `localStorage` ikke kan skrives.
 - `results.js`: scorelinje (`scoreLine`) og `leaderboardList` med eget resultat markeret grønt.
-- `leaderboardList.js`: `createLeaderboardList({ ranked, highlightId, limit })`; tom liste giver "No scores yet", egen række uden for top 10 vises under en skillelinje.
+- `leaderboardList.js`: `createLeaderboardList({ ranked, highlightId, limit })`; tom liste giver "No scores yet", egen række uden for top 10 vises under en skillelinje. Rad = grid `1fr auto 1fr` (rang+navn, score centreret, tid+tag); plads 1–3 har guld/sølv/bronze-farve.
 - `difficultyTabs.js`: `createDifficultyTabs({ selected, panelId, onSelect })` med `role="tablist"`, roving tabindex og pil/Home/End.
 - `screens/leaderboard.js`: faner (Easy valgt) og liste; [x] går til `start`. `iconButton.js` har `closeIcon()`.
 
