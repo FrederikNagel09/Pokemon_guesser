@@ -24,4 +24,7 @@ async function boot() {
   }
 }
 
+// Register the service worker for offline use (needs https or localhost).
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
 boot();
