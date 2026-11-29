@@ -19,8 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Tests and package.json are only for node --test; keep them off the site
+      - name: Stage site
+        run: rsync -a --exclude 'tests/' --exclude 'package.json' web/ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

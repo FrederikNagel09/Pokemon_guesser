@@ -1,6 +1,6 @@
 # Datahenter (Python)
 
-Status: implementeret (trin 2). `make data` har hentet gen 1: 151 entries og 151 PNG'er (ca. 21 MB, ingen fil over 500 KB).
+Status: implementeret. `make data` har hentet alle 9 generationer: 1025 pokémon, artwork ≈129 MB og sprites ≈4 MB (ingen fil over 1 MB).
 
 ## Formål
 Henter generationsdata fra PokéAPI og skriver `web/data/gen{n}.json`, `web/data/dex{n}.json` (Pokédex-detaljer, se [pokedex.md](pokedex.md)), `web/assets/pokemon/{id}.png` (artwork) og `web/assets/sprites/{id}.png` (96 px sprite). Kører lokalt via `make data`. API-svar caches i `data/cache/` (gitignored), så gentagne kørsler ikke kalder API'et igen.
@@ -15,7 +15,11 @@ Pokédex-detaljer bygges af `src/pokedata/dex.py` (`build_dex`, `write_dex_json`
 `/generation/{n}` → pr. id `/pokemon-species/{id}` (navn) og `/pokemon/{id}` (official artwork).
 
 ## Output
-Se datakontrakten i `implementation_plan.md` (`generation`, `pokemon[]` med `id`, `slug`, `name`, `image`, `sprite`), sorteret efter `id`.
+`gen{n}.json`:
+```json
+{ "generation": 1, "pokemon": [{ "id": 1, "slug": "bulbasaur", "name": "Bulbasaur", "image": "assets/pokemon/1.png", "sprite": "assets/sprites/1.png" }] }
+```
+`pokemon` er sorteret efter `id`; `image`/`sprite` er relative stier under `web/`. `dex{n}.json` er beskrevet i [pokedex.md](pokedex.md).
 
 ## Afhængigheder
 Kun stdlib. Tests i `tests/test_build.py` med fake fetch/download. `src/main.py` importerer `pokedata` direkte (scriptets mappe ligger i `sys.path`).

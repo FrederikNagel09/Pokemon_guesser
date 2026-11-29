@@ -23,6 +23,9 @@ export const TARGETS = [
 export const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 export const DEFAULT_GENS = [1];
 
+// Start-screen settings used when nothing valid is remembered.
+export const DEFAULT_SETTINGS = { difficulty: "easy", format: "mc", target: "name", gens: DEFAULT_GENS };
+
 // Pokédex: base stat labels (same order as dex{n}.json) and the bar scale maximum.
 export const STAT_LABELS = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"];
 export const STAT_MAX = 255;
@@ -37,4 +40,5 @@ export const NAME_MAX = 12;
 export const STORAGE_KEYS = {
   scores: "pgg.v1.scores",
   lastName: "pgg.v1.lastName",
+  lastSettings: "pgg.v1.lastSettings",
 };

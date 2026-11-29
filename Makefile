@@ -1,4 +1,4 @@
-.PHONY: run data check fix
+.PHONY: run data check lint test fix
 
 run:
 	python -m http.server 8000 -d web
@@ -6,13 +6,18 @@ run:
 data:
 	python src/main.py
 
-check:
-	pre-commit run --all-files
+lint:
 	ruff check .
 	ruff format --check .
 	mypy src
-	pytest
+
+test:
+	pytest --cov
 	node --test 'web/tests/*.test.js'
+
+check:
+	pre-commit run --all-files
+	$(MAKE) lint test
 
 fix:
 	ruff format .

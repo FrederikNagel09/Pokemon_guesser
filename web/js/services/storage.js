@@ -1,9 +1,10 @@
 import { STORAGE_KEYS } from "../config.js";
+import { sanitizeSettings } from "../core/settings.js";
 
 /**
- * Create leaderboard/name storage; every access is guarded (private mode, quota, bad data).
+ * Create leaderboard/name/settings storage; every access is guarded (private mode, quota, bad data).
  * @param {Storage} [backend] Storage-like object; defaults to localStorage.
- * @returns {{getScores: () => object[], addScore: (entry: object) => void, getLastName: () => string, setLastName: (name: string) => void}} Storage API.
+ * @returns {{getScores: () => object[], addScore: (entry: object) => void, getLastName: () => string, setLastName: (name: string) => void, getLastSettings: () => {difficulty: string, format: string, target: string, gens: number[]}, setLastSettings: (settings: object) => void}} Storage API.
  */
 export function createStorage(backend) {
   const store = () => backend ?? globalThis.localStorage;
@@ -36,6 +37,20 @@ export function createStorage(backend) {
     setLastName(name) {
       try {
         store().setItem(STORAGE_KEYS.lastName, name);
+      } catch {
+        // Best-effort.
+      }
+    },
+    getLastSettings() {
+      try {
+        return sanitizeSettings(JSON.parse(store().getItem(STORAGE_KEYS.lastSettings)));
+      } catch {
+        return sanitizeSettings(null);
+      }
+    },
+    setLastSettings(settings) {
+      try {
+        store().setItem(STORAGE_KEYS.lastSettings, JSON.stringify(settings));
       } catch {
         // Best-effort.
       }

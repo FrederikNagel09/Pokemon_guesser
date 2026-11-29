@@ -50,3 +50,18 @@ test("number leaderboard compares share answered, then mean distance", () => {
   const ranked = rankEntries([n("gen1", 151, 151, 400), n("gen8", 96, 96, 192), n("quit", 50, 100, 0)], "easy", "number");
   assert.deepEqual(ranked.map((r) => r.id), ["gen8", "gen1", "quit"]);
 });
+
+test("format filter keeps one format; null keeps all", () => {
+  const f = (id, format, extra = {}) => ({ ...e(id, 10, 1), format, ...extra });
+  const entries = [f("mc", "mc"), f("ft", "ft"), f("mcNum", "mc", { target: "number", answered: 1, diff: 0 })];
+  assert.deepEqual(rankEntries(entries, "easy", "name", "mc").map((r) => r.id), ["mc"]);
+  assert.deepEqual(rankEntries(entries, "easy", "name", "ft").map((r) => r.id), ["ft"]);
+  assert.deepEqual(rankEntries(entries, "easy", "name", null).map((r) => r.id).sort(), ["ft", "mc"]);
+  assert.deepEqual(rankEntries(entries, "easy", "number", "mc").map((r) => r.id), ["mcNum"]);
+});
+
+test("entries without target count as name under a format filter", () => {
+  const legacy = { ...e("old", 5, 1), format: "ft" };
+  assert.deepEqual(rankEntries([legacy], "easy", "name", "ft").map((r) => r.id), ["old"]);
+  assert.deepEqual(rankEntries([legacy], "easy", "number", "ft"), []);
+});

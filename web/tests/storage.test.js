@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { STORAGE_KEYS } from "../js/config.js";
+import { DEFAULT_SETTINGS, STORAGE_KEYS } from "../js/config.js";
 import { createStorage, requestPersistence } from "../js/services/storage.js";
 
 /** @returns {Storage} In-memory fake backend. */
@@ -42,6 +42,26 @@ test("throwing backend never crashes", () => {
   assert.doesNotThrow(() => s.addScore({ id: "1" }));
   assert.equal(s.getLastName(), "");
   assert.doesNotThrow(() => s.setLastName("x"));
+});
+
+test("last settings round trip", () => {
+  const s = createStorage(fakeBackend());
+  assert.deepEqual(s.getLastSettings(), DEFAULT_SETTINGS);
+  const settings = { difficulty: "hard", format: "ft", target: "number", gens: [3, 5] };
+  s.setLastSettings(settings);
+  assert.deepEqual(s.getLastSettings(), settings);
+});
+
+test("corrupt settings give defaults", () => {
+  const b = fakeBackend();
+  b.setItem(STORAGE_KEYS.lastSettings, "{not json");
+  assert.deepEqual(createStorage(b).getLastSettings(), DEFAULT_SETTINGS);
+});
+
+test("throwing backend gives default settings and never crashes", () => {
+  const s = createStorage(throwing);
+  assert.deepEqual(s.getLastSettings(), DEFAULT_SETTINGS);
+  assert.doesNotThrow(() => s.setLastSettings(DEFAULT_SETTINGS));
 });
 
 test("requestPersistence without navigator.storage resolves false", async () => {

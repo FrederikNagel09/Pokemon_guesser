@@ -179,6 +179,24 @@
   color: var(--color-text-muted);
 }
 
+/* "Play again" sits between the summary and the panel; the panel keeps flexing */
+.results-again {
+  flex: 0 0 auto;
+  align-self: center;
+  min-width: 200px;
+}
+
+/* Leaderboard: Name/Number and MC/FT side by side, so the screen keeps two tab rows */
+.leaderboard-filters {
+  flex: 0 0 auto;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.leaderboard-filters > .tabs {
+  flex: 1;
+}
+
 /* Generation picker: 3x3 independent toggles, each split into three starter images */
 .gen-cards {
   display: grid;

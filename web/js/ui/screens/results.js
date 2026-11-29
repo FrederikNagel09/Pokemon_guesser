@@ -7,13 +7,25 @@ import { createLeaderboardList } from "../components/leaderboardList.js";
 import { el } from "../dom.js";
 
 /**
+ * Build the "Play again" button.
+ * @param {{difficulty: string, format: string, target: string, gens: number[]}|undefined} settings Settings of the finished game.
+ * @param {{router: {show: Function}}} ctx Shared context.
+ * @returns {HTMLElement|string} The button, or "" if settings are missing.
+ */
+function playAgain(settings, ctx) {
+  if (!settings) return "";
+  return el("button", { class: "btn btn--primary results-again", type: "button", text: "Play again", onClick: () => ctx.router.show("game", settings) });
+}
+
+/**
  * Render an unsaved run's outcome (Quick Round or several generations): score and time, no leaderboard.
  * @param {HTMLElement} section Section to render into.
  * @param {{passed: boolean, quick: boolean, difficulty: string, gens: number[], stats: {correct: number, total: number, diff: number}, target: string, timeMs: number}} outcome Outcome.
+ * @param {object} [settings] Settings of the finished game, for "Play again".
  * @param {{router: {show: Function}}} ctx Shared context.
  * @returns {void}
  */
-function mountUnranked(section, { passed, quick, difficulty, gens, stats, target, timeMs }, ctx) {
+function mountUnranked(section, { passed, quick, difficulty, gens, stats, target, timeMs }, settings, ctx) {
   const level = DIFFICULTIES.find((d) => d.id === difficulty);
   const score = target === "number" ? `${stats.diff} off` : `${stats.correct}/${stats.total}`;
   const mode = quick ? "Quick Round" : `Gen ${gens.join(", ")}`;
@@ -29,23 +41,24 @@ function mountUnranked(section, { passed, quick, difficulty, gens, stats, target
       el("p", { class: "results-score", text: `${quick ? `${passed ? "Finished" : "Failed"} · ` : ""}${score} · ${formatTime(timeMs)}` }),
       el("p", { class: "results-score", text: note }),
     ]),
+    playAgain(settings, ctx),
   );
 }
 
 export default {
   /**
-   * Render the end screen: score line and the difficulty's leaderboard with the new row highlighted.
+   * Render the end screen: score line, "Play again" and the leaderboard for the entry's difficulty, target and format with the new row highlighted.
+   * Unsaved runs (`unranked` param: Quick Round or several generations) show only the outcome and "Play again".
    * @param {HTMLElement} section Section to render into.
-   * Unsaved runs (`unranked` param: Quick Round or several generations) show only the outcome.
-   * @param {{entryId?: string, difficulty?: string, entry?: object, unranked?: object}} params Saved entry id, its difficulty and the entry itself (fallback if storage failed), or an unsaved outcome (see mountUnranked).
+   * @param {{entryId?: string, difficulty?: string, entry?: object, unranked?: object, settings?: {difficulty: string, format: string, target: string, gens: number[]}}} params Saved entry id, its difficulty and the entry itself (fallback if storage failed), or an unsaved outcome (see mountUnranked); `settings` are the finished game's settings for "Play again" (both paths).
    * @param {{storage: {getScores: () => object[]}, router: {show: Function}}} ctx Shared context.
    * @returns {void}
    */
-  mount(section, { entryId, difficulty, entry, unranked }, ctx) {
-    if (unranked) return mountUnranked(section, unranked, ctx);
+  mount(section, { entryId, difficulty, entry, unranked, settings }, ctx) {
+    if (unranked) return mountUnranked(section, unranked, settings, ctx);
     const scores = ctx.storage.getScores();
     if (entry && !scores.some((s) => s.id === entryId)) scores.push(entry);
-    const ranked = rankEntries(scores, difficulty, entry?.target ?? "name");
+    const ranked = rankEntries(scores, difficulty, entry?.target ?? "name", entry?.format ?? null);
     const own = ranked.find((e) => e.id === entryId);
     const level = DIFFICULTIES.find((d) => d.id === difficulty);
     const header = el("header", { class: "page-header" }, [
@@ -58,6 +71,7 @@ export default {
         el("p", { class: "results-level", text: `${level.emoji} ${level.label} · Gen ${entryGens(entry ?? own ?? {}).join(", ")}` }),
         ...(own ? [el("p", { class: "results-score", text: scoreLine(own, own.rank) })] : []),
       ]),
+      playAgain(settings, ctx),
       el("div", { class: "page-panel" }, [createLeaderboardList({ ranked, highlightId: entryId })]),
     );
   },

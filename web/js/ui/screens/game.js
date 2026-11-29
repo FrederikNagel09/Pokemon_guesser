@@ -19,12 +19,14 @@ export default {
    * Run a game: one round per Pokémon, same flow for all answer formats.
    * Quick Round is free text on a random subset against a countdown and is never saved.
    * Only single-generation runs are saved; multi-generation runs end on an unranked result.
+   * The timer and pending feedback pause while the app is in the background.
    * @param {HTMLElement} section Section to render into.
    * @param {{difficulty: string, format: string, target?: string, gens?: number[]}} params Game settings; `target` is "name" (default) or "number", `gens` the chosen generations.
    * @param {{pokedex: Record<number, Array<object>>, router: {show: Function}}} ctx Shared context.
    * @returns {void}
    */
   mount(section, { difficulty, format, target = "name", gens = DEFAULT_GENS }, ctx) {
+    const settings = { difficulty, format, target, gens }; // passed on so results can offer "Play again"
     const quick = format === "quick";
     const ranked = !quick && gens.length === 1;
     const pokemon = poolFor(ctx.pokedex, gens);
@@ -36,6 +38,8 @@ export default {
     const answers = factory({ pokemon, target, onAnswer: (slug) => onAnswer(slug) });
     let feedbackTimeout = null;
     let feedbackDueAt = 0;
+    let pendingMs = null;
+    let paused = false;
     let dialogOpen = false;
     let ended = false;
     let limitInterval = null;
@@ -70,13 +74,36 @@ export default {
       feedbackTimeout = setTimeout(advance, ms);
     };
 
+    /** @returns {void} Pause the timer and any pending feedback; idempotent. */
+    const pauseGame = () => {
+      if (paused) return;
+      paused = true;
+      pendingMs = feedbackTimeout === null ? null : Math.max(0, feedbackDueAt - Date.now());
+      clearTimeout(feedbackTimeout);
+      timer.pause();
+    };
+
+    /** @returns {void} Undo pauseGame: resume the timer and re-arm the feedback with its remaining time; idempotent. */
+    const resumeGame = () => {
+      if (!paused) return;
+      paused = false;
+      timer.resume();
+      if (pendingMs !== null) scheduleAdvance(pendingMs);
+      pendingMs = null;
+    };
+
+    /** @returns {void} Pause when hidden; resume when visible unless a dialog owns the pause. */
+    const onVisibility = () => {
+      if (ended) return;
+      if (document.hidden) pauseGame();
+      else if (!dialogOpen) resumeGame(); // an open quit dialog resumes on "Resume"
+    };
+
     /** @returns {Promise<void>} Pause everything, ask to quit, then save and leave or resume. */
     const quit = async () => {
       if (dialogOpen) return;
       dialogOpen = true;
-      const pendingMs = feedbackTimeout === null ? null : Math.max(0, feedbackDueAt - Date.now());
-      clearTimeout(feedbackTimeout);
-      timer.pause();
+      pauseGame();
       const saving = ranked && session.stats.answered > 0;
       const name = await showNameDialog({
         title: "Quit game?",
@@ -87,11 +114,7 @@ export default {
       });
       dialogOpen = false;
       if (ended) return;
-      if (name === null) {
-        timer.resume();
-        if (pendingMs !== null) scheduleAdvance(pendingMs);
-        return;
-      }
+      if (name === null) return resumeGame();
       if (saving) save(name);
       ctx.router.show("start");
     };
@@ -106,7 +129,7 @@ export default {
       clearTimeout(feedbackTimeout);
       feedbackTimeout = null;
       timer.stop();
-      ctx.router.show("results", { unranked: { passed, quick, target, difficulty, gens, stats: session.stats, timeMs: timer.elapsedMs() } });
+      ctx.router.show("results", { unranked: { passed, quick, target, difficulty, gens, stats: session.stats, timeMs: timer.elapsedMs() }, settings });
     };
 
     /** @returns {Promise<void>} Ask for a name (required), save and show the results. */
@@ -115,7 +138,7 @@ export default {
       dialogOpen = true;
       const name = await showNameDialog({ title: "Game over", confirmLabel: "Save", initialName: ctx.storage.getLastName() });
       const entry = save(name);
-      ctx.router.show("results", { entryId: entry.id, difficulty, entry });
+      ctx.router.show("results", { entryId: entry.id, difficulty, entry, settings });
     };
 
     /** @returns {void} Show the current round. */
@@ -155,12 +178,14 @@ export default {
     section.append(topbar.el, el("div", { class: "game-image" }, [tile.el]), el("div", { class: "game-answers" }, [answers.el]));
     showRound();
     timer.start();
+    document.addEventListener("visibilitychange", onVisibility);
     if (quick) {
       // The timer is paused while the quit dialog is open, so it cannot expire behind it
       limitInterval = setInterval(() => !ended && timer.elapsedMs() >= QUICK_ROUND.limitMs && finishUnranked(false), 250);
     }
 
     cleanup = () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       clearInterval(limitInterval);
       clearTimeout(feedbackTimeout);
       topbar.destroy();

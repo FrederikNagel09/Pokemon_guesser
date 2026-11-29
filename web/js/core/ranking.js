@@ -35,16 +35,17 @@ export function compareNumberEntries(a, b) {
 }
 
 /**
- * Sort a difficulty's entries for one guess target and assign unique ranks.
+ * Sort a difficulty's entries for one guess target (and optionally one format) and assign unique ranks.
  * @param {Array<object>} entries All leaderboard entries (no `target` means "name").
  * @param {string} difficultyId Difficulty to include.
  * @param {string} [target="name"] "name" or "number".
+ * @param {string|null} [format=null] "mc" or "ft" to include only that format; null includes all.
  * @returns {Array<object>} Sorted copies with a 1-based `rank`.
  */
-export function rankEntries(entries, difficultyId, target = "name") {
+export function rankEntries(entries, difficultyId, target = "name", format = null) {
   const compare = target === "number" ? compareNumberEntries : compareEntries;
   return entries
-    .filter((e) => e.difficulty === difficultyId && (e.target ?? "name") === target)
+    .filter((e) => e.difficulty === difficultyId && (e.target ?? "name") === target && (format === null || e.format === format))
     .sort(compare)
     .map((e, i) => ({ ...e, rank: i + 1 }));
 }
