@@ -40,3 +40,38 @@ export function loadDex(gen) {
   }
   return dexCache.get(gen);
 }
+
+const jsonCache = new Map();
+
+/**
+ * Fetch a JSON file once; later calls reuse the promise, a failure allows a retry.
+ * @param {string} url File to load.
+ * @returns {Promise<object>} Parsed JSON.
+ */
+function loadJsonOnce(url) {
+  if (!jsonCache.has(url)) {
+    const promise = fetch(url).then((response) => {
+      if (!response.ok) throw new Error(`Failed to load ${url}: ${response.status}`);
+      return response.json();
+    });
+    promise.catch(() => jsonCache.delete(url));
+    jsonCache.set(url, promise);
+  }
+  return jsonCache.get(url);
+}
+
+/**
+ * Load the shared move table.
+ * @returns {Promise<Record<string, {name: string, type: string, class: string, power: number|null, accuracy: number|null, self: number, foe: number, past: Record<string, Array>}>>} Moves by id.
+ */
+export function loadMoves() {
+  return loadJsonOnce("./data/moves.json");
+}
+
+/**
+ * Load the evolution item cards.
+ * @returns {Promise<Record<string, {name: string, sprite: string|null, cost: number|null, effect: string, games: Array<{game: string, text: string}>}>>} Items by slug.
+ */
+export function loadItems() {
+  return loadJsonOnce("./data/items.json");
+}

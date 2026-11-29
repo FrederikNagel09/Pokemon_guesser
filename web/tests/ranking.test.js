@@ -65,3 +65,9 @@ test("entries without target count as name under a format filter", () => {
   assert.deepEqual(rankEntries([legacy], "easy", "name", "ft").map((r) => r.id), ["old"]);
   assert.deepEqual(rankEntries([legacy], "easy", "number", "ft"), []);
 });
+
+test("silhouette entries get their own board, ranked like names", () => {
+  const entries = [{ ...e("shadow", 5, 1), target: "silhouette" }, { ...e("shadow2", 9, 1), target: "silhouette" }, e("name", 10, 1)];
+  assert.deepEqual(rankEntries(entries, "easy", "silhouette").map((r) => r.id), ["shadow2", "shadow"]);
+  assert.deepEqual(rankEntries(entries, "easy").map((r) => r.id), ["name"]);
+});

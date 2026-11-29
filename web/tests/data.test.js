@@ -30,3 +30,15 @@ test("loadDex rejects on HTTP error and retries on the next call", async (t) => 
   await assert.rejects(loadDex(3));
   assert.equal(fetchMock.mock.calls.length, 2);
 });
+
+test("loadMoves and loadItems fetch their files once", async (t) => {
+  const { loadItems, loadMoves } = await import("../js/services/data.js");
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => ({ 1: { name: "Pound" } }) }));
+  assert.equal((await loadMoves())[1].name, "Pound");
+  await loadMoves();
+  await loadItems();
+  assert.deepEqual(
+    fetchMock.mock.calls.map((c) => c.arguments[0]),
+    ["./data/moves.json", "./data/items.json"],
+  );
+});

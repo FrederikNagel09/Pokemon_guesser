@@ -1,4 +1,5 @@
-import { DEFAULT_GENS, FEEDBACK_MS, QUICK_ROUND } from "../../config.js";
+import { DAILY, DEFAULT_GENS, FEEDBACK_MS, GENERATIONS, QUICK_ROUND } from "../../config.js";
+import { dailyKey, dailySeed } from "../../core/daily.js";
 import { createEntry } from "../../core/entry.js";
 import { poolFor } from "../../core/generations.js";
 import { createRng } from "../../core/random.js";
@@ -18,19 +19,25 @@ export default {
   /**
    * Run a game: one round per Pokémon, same flow for all answer formats.
    * Quick Round is free text on a random subset against a countdown and is never saved.
-   * Only single-generation runs are saved; multi-generation runs end on an unranked result.
+   * Only full single-generation runs are saved; shorter or multi-generation runs end on an unranked result.
+   * The daily challenge plays today's fixed 20 Pokémon; progress is stored after every answer, so leaving counts the rest as wrong.
    * The timer and pending feedback pause while the app is in the background.
    * @param {HTMLElement} section Section to render into.
-   * @param {{difficulty: string, format: string, target?: string, gens?: number[]}} params Game settings; `target` is "name" (default) or "number", `gens` the chosen generations.
-   * @param {{pokedex: Record<number, Array<object>>, router: {show: Function}}} ctx Shared context.
+   * @param {{difficulty?: string, format?: string, target?: string, gens?: number[], length?: number|"full", daily?: boolean}} params Game settings; `target` is "name" (default), "number" or "silhouette", `gens` the chosen generations, `length` the round count; `daily` overrides all of them.
+   * @param {{pokedex: Record<number, Array<object>>, storage: object, router: {show: Function}}} ctx Shared context.
    * @returns {void}
    */
-  mount(section, { difficulty, format, target = "name", gens = DEFAULT_GENS }, ctx) {
-    const settings = { difficulty, format, target, gens }; // passed on so results can offer "Play again"
+  mount(section, params, ctx) {
+    const daily = params.daily === true;
+    const key = daily ? dailyKey(new Date()) : null;
+    const { difficulty, format, target = "name", gens = DEFAULT_GENS, length = "full" } = daily ? { ...DAILY, gens: GENERATIONS } : params;
+    const settings = daily ? null : { difficulty, format, target, gens, length }; // passed on so results can offer "Play again"
     const quick = format === "quick";
-    const ranked = !quick && gens.length === 1;
+    const ranked = !daily && !quick && gens.length === 1 && length === "full";
+    const silhouette = target === "silhouette";
     const pokemon = poolFor(ctx.pokedex, gens);
-    const session = new GameSession(pokemon, { difficulty, format, target, rng: createRng(), count: quick ? QUICK_ROUND.count : undefined });
+    const count = daily ? DAILY.count : quick ? QUICK_ROUND.count : length === "full" ? undefined : length;
+    const session = new GameSession(pokemon, { difficulty, format, target, count, rng: createRng(daily ? dailySeed(key) : undefined) });
     const timer = createTimer();
     const tile = createTileImage();
     const topbar = createTopbar({ timer, total: session.stats.total, limitMs: quick ? QUICK_ROUND.limitMs : undefined, onQuit: () => quit() });
@@ -99,6 +106,19 @@ export default {
       else if (!dialogOpen) resumeGame(); // an open quit dialog resumes on "Resume"
     };
 
+    /** @returns {void} Store the daily's progress (also before the first answer, so a restart can't reveal the set). */
+    const saveDaily = () => ctx.storage.setDaily({ key, results: session.history, timeMs: timer.elapsedMs() });
+
+    /** @returns {void} End the daily (finished or quit) and show its result; unanswered rounds count as wrong. */
+    const finishDaily = () => {
+      ended = true;
+      clearTimeout(feedbackTimeout);
+      feedbackTimeout = null;
+      timer.stop();
+      saveDaily();
+      ctx.router.show("results", { daily: ctx.storage.getDaily() ?? { key, results: session.history, timeMs: timer.elapsedMs() } });
+    };
+
     /** @returns {Promise<void>} Pause everything, ask to quit, then save and leave or resume. */
     const quit = async () => {
       if (dialogOpen) return;
@@ -106,7 +126,8 @@ export default {
       pauseGame();
       const saving = ranked && session.stats.answered > 0;
       const name = await showNameDialog({
-        title: "Quit game?",
+        title: daily ? "Quit daily?" : "Quit game?",
+        message: daily ? "The rest counts as wrong" : undefined,
         confirmLabel: saving ? "Save & quit" : "Quit",
         cancelLabel: "Resume",
         askName: saving,
@@ -115,6 +136,7 @@ export default {
       dialogOpen = false;
       if (ended) return;
       if (name === null) return resumeGame();
+      if (daily) return finishDaily();
       if (saving) save(name);
       ctx.router.show("start");
     };
@@ -134,6 +156,7 @@ export default {
 
     /** @returns {Promise<void>} Ask for a name (required), save and show the results. */
     const finish = async () => {
+      if (daily) return finishDaily();
       if (!ranked) return finishUnranked(true);
       dialogOpen = true;
       const name = await showNameDialog({ title: "Game over", confirmLabel: "Save", initialName: ctx.storage.getLastName() });
@@ -144,8 +167,8 @@ export default {
     /** @returns {void} Show the current round. */
     const showRound = () => {
       const round = session.round;
-      tile.render(round.pokemon, round.mask);
-      tile.setHint(textFor(round.pokemon, false));
+      tile.render(round.pokemon, round.mask, { silhouette });
+      tile.setHint(silhouette ? "" : textFor(round.pokemon, false)); // a number clue would make silhouettes too easy
       tile.preload(session.upcoming);
       answers.reset(round);
     };
@@ -167,6 +190,7 @@ export default {
       if (feedbackTimeout !== null || ended) return;
       const actual = session.round.pokemon;
       const { correct, answer } = session.answer(slug);
+      if (daily) saveDaily();
       topbar.update(session.stats);
       tile.reveal();
       if (!correct) tile.showAnswer(textFor(actual, true));
@@ -178,6 +202,7 @@ export default {
     section.append(topbar.el, el("div", { class: "game-image" }, [tile.el]), el("div", { class: "game-answers" }, [answers.el]));
     showRound();
     timer.start();
+    if (daily) saveDaily();
     document.addEventListener("visibilitychange", onVisibility);
     if (quick) {
       // The timer is paused while the quit dialog is open, so it cannot expire behind it

@@ -1,5 +1,5 @@
 // Bump CACHE on every deploy so clients drop the old shell.
-const CACHE = "pgg-v10";
+const CACHE = "pgg-v14";
 const SHELL = [
     "./",
     "./index.html",
@@ -22,7 +22,12 @@ const SHELL = [
     "./css/tokens.css",
     "./js/config.js",
     "./js/core/choices.js",
+    "./js/core/daily.js",
     "./js/core/dex.js",
+    "./js/core/dexFilter.js",
+    "./js/core/moveOptimizer.js",
+    "./js/core/team.js",
+    "./js/core/duel.js",
     "./js/core/entry.js",
     "./js/core/format.js",
     "./js/core/generations.js",
@@ -42,7 +47,10 @@ const SHELL = [
     "./js/ui/components/answerNumber.js",
     "./js/ui/components/answerSearch.js",
     "./js/ui/components/difficultyTabs.js",
+    "./js/ui/components/filterDialog.js",
     "./js/ui/components/iconButton.js",
+    "./js/ui/components/infoCard.js",
+    "./js/ui/components/itemCard.js",
     "./js/ui/components/leaderboardList.js",
     "./js/ui/components/nameDialog.js",
     "./js/ui/components/pokeball.js",
@@ -51,9 +59,11 @@ const SHELL = [
     "./js/ui/components/topbar.js",
     "./js/ui/dom.js",
     "./js/ui/router.js",
+    "./js/ui/screens/duel.js",
     "./js/ui/screens/game.js",
     "./js/ui/screens/leaderboard.js",
     "./js/ui/screens/pokedex.js",
+    "./js/ui/screens/team.js",
     "./js/ui/screens/pokemon.js",
     "./js/ui/screens/results.js",
     "./js/ui/screens/start.js",

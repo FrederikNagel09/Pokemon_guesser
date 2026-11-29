@@ -8,6 +8,9 @@ API = "https://pokeapi.co/api/v2"
 Fetch = Callable[[str], dict[str, Any]]
 Download = Callable[[str, Path], None]
 
+# Base stat order used in every data file: HP, Atk, Def, SpA, SpD, Spe
+STAT_ORDER = ["hp", "attack", "defense", "special-attack", "special-defense", "speed"]
+
 
 class PokemonEntry(TypedDict):
     """One Pokémon as stored in web/data/gen{n}.json."""
@@ -17,6 +20,10 @@ class PokemonEntry(TypedDict):
     name: str
     image: str
     sprite: str
+    types: list[str]
+    stats: list[int]
+    legendary: bool
+    mythical: bool
 
 
 def species_ids(generation_json: dict[str, Any]) -> list[int]:
@@ -74,6 +81,31 @@ def sprite_url(pokemon_json: dict[str, Any]) -> str | None:
     return str(url) if url else None
 
 
+def type_names(pokemon_json: dict[str, Any]) -> list[str]:
+    """Get a Pokémon's types in slot order.
+
+    Args:
+        pokemon_json: Parsed /pokemon/{id} response (dict).
+
+    Returns:
+        Capitalized type names, e.g. ["Grass", "Poison"] (list[str]).
+    """
+    return [str(t["type"]["name"]).capitalize() for t in sorted(pokemon_json["types"], key=lambda t: t["slot"])]
+
+
+def base_stats(pokemon_json: dict[str, Any]) -> list[int]:
+    """Get a Pokémon's six base stats in STAT_ORDER.
+
+    Args:
+        pokemon_json: Parsed /pokemon/{id} response (dict).
+
+    Returns:
+        [HP, Atk, Def, SpA, SpD, Spe] (list[int]).
+    """
+    stats = {s["stat"]["name"]: int(s["base_stat"]) for s in pokemon_json["stats"]}
+    return [stats[name] for name in STAT_ORDER]
+
+
 def build_generation(gen: int, fetch: Fetch, download: Download, web_dir: Path) -> list[PokemonEntry]:
     """Fetch a generation, download its artwork and sprites and return the entries.
 
@@ -97,7 +129,19 @@ def build_generation(gen: int, fetch: Fetch, download: Download, web_dir: Path) 
         sprite = f"assets/sprites/{pid}.png" if small else image
         if small:
             download(small, web_dir / sprite)
-        entries.append({"id": pid, "slug": str(species["name"]), "name": english_name(species), "image": image, "sprite": sprite})
+        entries.append(
+            {
+                "id": pid,
+                "slug": str(species["name"]),
+                "name": english_name(species),
+                "image": image,
+                "sprite": sprite,
+                "types": type_names(pokemon),
+                "stats": base_stats(pokemon),
+                "legendary": bool(species.get("is_legendary")),
+                "mythical": bool(species.get("is_mythical")),
+            }
+        )
     return entries
 
 
@@ -114,6 +158,7 @@ def write_generation_json(gen: int, entries: list[PokemonEntry], web_dir: Path) 
     """
     path = web_dir / "data" / f"gen{gen}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"generation": gen, "pokemon": sorted(entries, key=lambda e: e["id"])}
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # One entry per line: compact (stats arrays would bloat an indented file) but still diff-friendly
+    rows = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in sorted(entries, key=lambda e: e["id"]))
+    path.write_text(f'{{"generation":{gen},"pokemon":[\n{rows}\n]}}\n', encoding="utf-8")
     return path

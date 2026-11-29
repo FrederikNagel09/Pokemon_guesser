@@ -8,10 +8,12 @@ import { el } from "../dom.js";
 
 // Quick Round is never saved, so it has no board
 const BOARD_FORMATS = FORMATS.filter((f) => f.id !== "quick").map((f) => ({ id: f.id, label: f.tag }));
+// Short labels so three targets fit next to MC/FT at 375 px
+const BOARD_TARGETS = TARGETS.map((t) => ({ id: t.id, label: t.tag }));
 
 export default {
   /**
-   * Render the leaderboard: Name/Number and MC/FT switches, then one tab per difficulty.
+   * Render the leaderboard: Name/Number/Silhouette and MC/FT switches, then one tab per difficulty.
    * Opens on the last played settings (Quick Round falls back to MC).
    * @param {HTMLElement} section Section to render into.
    * @param {object} _params Unused.
@@ -38,7 +40,7 @@ export default {
       },
     });
     const targets = createSegmentTabs({
-      options: TARGETS,
+      options: BOARD_TARGETS,
       selected: target,
       label: "What was guessed",
       onSelect: (id) => {

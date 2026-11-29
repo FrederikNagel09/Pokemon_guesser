@@ -38,7 +38,7 @@ export function compareNumberEntries(a, b) {
  * Sort a difficulty's entries for one guess target (and optionally one format) and assign unique ranks.
  * @param {Array<object>} entries All leaderboard entries (no `target` means "name").
  * @param {string} difficultyId Difficulty to include.
- * @param {string} [target="name"] "name" or "number".
+ * @param {string} [target="name"] "name", "number" or "silhouette" (ranked like name, on its own board).
  * @param {string|null} [format=null] "mc" or "ft" to include only that format; null includes all.
  * @returns {Array<object>} Sorted copies with a 1-based `rank`.
  */

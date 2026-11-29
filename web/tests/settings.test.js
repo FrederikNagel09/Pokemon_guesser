@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS } from "../js/config.js";
 import { sanitizeSettings } from "../js/core/settings.js";
 
 test("valid settings pass through", () => {
-  const settings = { difficulty: "extreme", format: "quick", target: "number", gens: [2, 9] };
+  const settings = { difficulty: "extreme", format: "quick", target: "number", gens: [2, 9], length: 25 };
   assert.deepEqual(sanitizeSettings(settings), settings);
 });
 
@@ -27,4 +27,13 @@ test("gens are filtered, deduped and sorted; empty falls back", () => {
 test("default gens are copied, not shared", () => {
   sanitizeSettings({}).gens.push(7);
   assert.deepEqual(DEFAULT_SETTINGS.gens, [1]);
+});
+
+test("silhouette is a valid target", () => {
+  assert.equal(sanitizeSettings({ target: "silhouette" }).target, "silhouette");
+});
+
+test("game length accepts 10/25/50/full; anything else is full", () => {
+  for (const length of [10, 25, 50, "full"]) assert.equal(sanitizeSettings({ length }).length, length);
+  for (const length of [0, 11, "10", null, undefined]) assert.equal(sanitizeSettings({ length }).length, "full");
 });

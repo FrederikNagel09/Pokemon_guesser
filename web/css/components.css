@@ -151,6 +151,13 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: filter 0.4s ease;
+}
+
+/* Silhouette target: black shape until the answer; no transition into it so a new round never shows colours */
+.tile-image--silhouette img {
+  filter: brightness(0);
+  transition: none;
 }
 
 .tile-image__mask {
@@ -307,6 +314,11 @@
   font-size: 1.25rem;
 }
 
+.dialog__message {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
 .dialog__input {
   height: 48px;
   padding: 0 var(--space-3);
@@ -323,49 +335,79 @@
 }
 
 /* Ability info card: lighter, taller; centered title over a black rule, small ✕ top right */
-.ability-card {
+.info-card {
   min-height: 260px;
   background: var(--color-surface-3);
 }
 
 /* Column layout so the text can fill the space under the rule; only while open */
-.ability-card[open] {
+.info-card[open] {
   display: flex;
   flex-direction: column;
 }
 
-.ability-card__head {
+.info-card__head {
   display: grid;
-  grid-template-columns: 24px 1fr 24px; /* empty left column keeps the title centered */
+  grid-template-columns: 30px 1fr 30px; /* equal side columns keep the title centered */
   align-items: center;
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--color-black);
 }
 
-.ability-card__title {
-  grid-column: 2;
+.info-card__icon {
+  display: flex;
+}
+
+.info-card__title {
   text-align: center;
 }
 
-.ability-card__head .icon-btn {
-  grid-column: 3;
+.info-card__head .icon-btn {
   justify-self: end;
   width: 24px;
   height: 24px;
   outline: none; /* modal autofocuses ✕; no focus ring */
 }
 
-.ability-card__head .icon-btn svg {
+.info-card__head .icon-btn svg {
   width: 14px;
   height: 14px;
 }
 
-.ability-card__text {
+.info-card__text {
   flex: 1;
   display: flex;
   align-items: center; /* vertically centered between the rule and the card bottom */
   margin: var(--space-5) var(--space-4) 0; /* top gap = card's bottom padding, so it's truly centered */
   line-height: 1.5;
+}
+
+.info-card__body {
+  margin-top: var(--space-4);
+  overflow-y: auto;
+  max-height: 60vh;
+  line-height: 1.5;
+}
+
+.item-card__sprite {
+  image-rendering: pixelated;
+}
+
+.item-card__effect {
+  margin: 0 0 var(--space-4);
+}
+
+.item-card__games {
+  margin: 0;
+}
+
+.item-card__games dt {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.item-card__games dd {
+  margin: 0 0 var(--space-3);
 }
 
 /* Leaderboard row parts */

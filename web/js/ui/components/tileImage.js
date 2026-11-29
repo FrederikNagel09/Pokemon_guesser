@@ -21,9 +21,12 @@ export function createTileImage() {
      * Show a Pokémon with only the masked-in tiles visible.
      * @param {{image: string}} pokemon Pokémon to show.
      * @param {Set<number>} visible Tile indices that stay visible.
+     * @param {{silhouette?: boolean}} [options] `silhouette` shows the image as a black shape until reveal().
      * @returns {void}
      */
-    render(pokemon, visible) {
+    render(pokemon, visible, { silhouette = false } = {}) {
+      // Set before the new src so the colours never flash
+      root.classList.toggle("tile-image--silhouette", silhouette);
       img.src = `./${pokemon.image}`;
       tiles.forEach((tile, i) => tile.classList.toggle("tile-image__tile--hidden", !visible.has(i)));
       answer.replaceChildren();
@@ -44,9 +47,10 @@ export function createTileImage() {
     showAnswer(text) {
       answer.replaceChildren(el("span", { class: "tile-image__answer-label", text: "It was" }), el("span", { class: "tile-image__answer-value", text }));
     },
-    /** @returns {void} Remove the mask so the whole image shows. */
+    /** @returns {void} Remove the mask (and fade the silhouette into colour) so the whole image shows. */
     reveal() {
       tiles.forEach((tile) => tile.classList.remove("tile-image__tile--hidden"));
+      root.classList.remove("tile-image--silhouette");
     },
     /**
      * Warm the browser cache so the next round swaps without a flash.

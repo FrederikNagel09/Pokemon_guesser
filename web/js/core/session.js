@@ -6,7 +6,7 @@ import { shuffle } from "./random.js";
 export class GameSession {
   /**
    * @param {Array<{slug: string}>} pokemon All Pokémon to play.
-   * @param {{difficulty: string, format: string, rng: () => number, target?: string, count?: number}} options Game settings; `target` is "name" (default) or "number", `count` caps the number of rounds.
+   * @param {{difficulty: string, format: string, rng: () => number, target?: string, count?: number}} options Game settings; `target` is "name" (default), "number" or "silhouette" (guesses the name), `count` caps the number of rounds.
    */
   constructor(pokemon, { difficulty, format, rng, target = "name", count = pokemon.length }) {
     this.pokemon = pokemon;
@@ -20,6 +20,7 @@ export class GameSession {
     this.diff = 0;
     this.answeredCount = 0;
     this.answered = false;
+    this.history = []; // correct/wrong per answered round, for the daily share grid
     this.current = this.#buildRound();
   }
 
@@ -66,6 +67,7 @@ export class GameSession {
     this.answeredCount++;
     const correct = slug === this.current.pokemon.slug;
     if (correct) this.correct++;
+    this.history.push(correct);
     const diff = Math.abs(answer.id - this.current.pokemon.id);
     this.diff += diff;
     return { correct, answer, diff };

@@ -1,509 +1,74 @@
-{
-  "generation": 6,
-  "pokemon": [
-    {
-      "id": 650,
-      "slug": "chespin",
-      "name": "Chespin",
-      "image": "assets/pokemon/650.png",
-      "sprite": "assets/sprites/650.png"
-    },
-    {
-      "id": 651,
-      "slug": "quilladin",
-      "name": "Quilladin",
-      "image": "assets/pokemon/651.png",
-      "sprite": "assets/sprites/651.png"
-    },
-    {
-      "id": 652,
-      "slug": "chesnaught",
-      "name": "Chesnaught",
-      "image": "assets/pokemon/652.png",
-      "sprite": "assets/sprites/652.png"
-    },
-    {
-      "id": 653,
-      "slug": "fennekin",
-      "name": "Fennekin",
-      "image": "assets/pokemon/653.png",
-      "sprite": "assets/sprites/653.png"
-    },
-    {
-      "id": 654,
-      "slug": "braixen",
-      "name": "Braixen",
-      "image": "assets/pokemon/654.png",
-      "sprite": "assets/sprites/654.png"
-    },
-    {
-      "id": 655,
-      "slug": "delphox",
-      "name": "Delphox",
-      "image": "assets/pokemon/655.png",
-      "sprite": "assets/sprites/655.png"
-    },
-    {
-      "id": 656,
-      "slug": "froakie",
-      "name": "Froakie",
-      "image": "assets/pokemon/656.png",
-      "sprite": "assets/sprites/656.png"
-    },
-    {
-      "id": 657,
-      "slug": "frogadier",
-      "name": "Frogadier",
-      "image": "assets/pokemon/657.png",
-      "sprite": "assets/sprites/657.png"
-    },
-    {
-      "id": 658,
-      "slug": "greninja",
-      "name": "Greninja",
-      "image": "assets/pokemon/658.png",
-      "sprite": "assets/sprites/658.png"
-    },
-    {
-      "id": 659,
-      "slug": "bunnelby",
-      "name": "Bunnelby",
-      "image": "assets/pokemon/659.png",
-      "sprite": "assets/sprites/659.png"
-    },
-    {
-      "id": 660,
-      "slug": "diggersby",
-      "name": "Diggersby",
-      "image": "assets/pokemon/660.png",
-      "sprite": "assets/sprites/660.png"
-    },
-    {
-      "id": 661,
-      "slug": "fletchling",
-      "name": "Fletchling",
-      "image": "assets/pokemon/661.png",
-      "sprite": "assets/sprites/661.png"
-    },
-    {
-      "id": 662,
-      "slug": "fletchinder",
-      "name": "Fletchinder",
-      "image": "assets/pokemon/662.png",
-      "sprite": "assets/sprites/662.png"
-    },
-    {
-      "id": 663,
-      "slug": "talonflame",
-      "name": "Talonflame",
-      "image": "assets/pokemon/663.png",
-      "sprite": "assets/sprites/663.png"
-    },
-    {
-      "id": 664,
-      "slug": "scatterbug",
-      "name": "Scatterbug",
-      "image": "assets/pokemon/664.png",
-      "sprite": "assets/sprites/664.png"
-    },
-    {
-      "id": 665,
-      "slug": "spewpa",
-      "name": "Spewpa",
-      "image": "assets/pokemon/665.png",
-      "sprite": "assets/sprites/665.png"
-    },
-    {
-      "id": 666,
-      "slug": "vivillon",
-      "name": "Vivillon",
-      "image": "assets/pokemon/666.png",
-      "sprite": "assets/sprites/666.png"
-    },
-    {
-      "id": 667,
-      "slug": "litleo",
-      "name": "Litleo",
-      "image": "assets/pokemon/667.png",
-      "sprite": "assets/sprites/667.png"
-    },
-    {
-      "id": 668,
-      "slug": "pyroar",
-      "name": "Pyroar",
-      "image": "assets/pokemon/668.png",
-      "sprite": "assets/sprites/668.png"
-    },
-    {
-      "id": 669,
-      "slug": "flabebe",
-      "name": "Flabébé",
-      "image": "assets/pokemon/669.png",
-      "sprite": "assets/sprites/669.png"
-    },
-    {
-      "id": 670,
-      "slug": "floette",
-      "name": "Floette",
-      "image": "assets/pokemon/670.png",
-      "sprite": "assets/sprites/670.png"
-    },
-    {
-      "id": 671,
-      "slug": "florges",
-      "name": "Florges",
-      "image": "assets/pokemon/671.png",
-      "sprite": "assets/sprites/671.png"
-    },
-    {
-      "id": 672,
-      "slug": "skiddo",
-      "name": "Skiddo",
-      "image": "assets/pokemon/672.png",
-      "sprite": "assets/sprites/672.png"
-    },
-    {
-      "id": 673,
-      "slug": "gogoat",
-      "name": "Gogoat",
-      "image": "assets/pokemon/673.png",
-      "sprite": "assets/sprites/673.png"
-    },
-    {
-      "id": 674,
-      "slug": "pancham",
-      "name": "Pancham",
-      "image": "assets/pokemon/674.png",
-      "sprite": "assets/sprites/674.png"
-    },
-    {
-      "id": 675,
-      "slug": "pangoro",
-      "name": "Pangoro",
-      "image": "assets/pokemon/675.png",
-      "sprite": "assets/sprites/675.png"
-    },
-    {
-      "id": 676,
-      "slug": "furfrou",
-      "name": "Furfrou",
-      "image": "assets/pokemon/676.png",
-      "sprite": "assets/sprites/676.png"
-    },
-    {
-      "id": 677,
-      "slug": "espurr",
-      "name": "Espurr",
-      "image": "assets/pokemon/677.png",
-      "sprite": "assets/sprites/677.png"
-    },
-    {
-      "id": 678,
-      "slug": "meowstic",
-      "name": "Meowstic",
-      "image": "assets/pokemon/678.png",
-      "sprite": "assets/sprites/678.png"
-    },
-    {
-      "id": 679,
-      "slug": "honedge",
-      "name": "Honedge",
-      "image": "assets/pokemon/679.png",
-      "sprite": "assets/sprites/679.png"
-    },
-    {
-      "id": 680,
-      "slug": "doublade",
-      "name": "Doublade",
-      "image": "assets/pokemon/680.png",
-      "sprite": "assets/sprites/680.png"
-    },
-    {
-      "id": 681,
-      "slug": "aegislash",
-      "name": "Aegislash",
-      "image": "assets/pokemon/681.png",
-      "sprite": "assets/sprites/681.png"
-    },
-    {
-      "id": 682,
-      "slug": "spritzee",
-      "name": "Spritzee",
-      "image": "assets/pokemon/682.png",
-      "sprite": "assets/sprites/682.png"
-    },
-    {
-      "id": 683,
-      "slug": "aromatisse",
-      "name": "Aromatisse",
-      "image": "assets/pokemon/683.png",
-      "sprite": "assets/sprites/683.png"
-    },
-    {
-      "id": 684,
-      "slug": "swirlix",
-      "name": "Swirlix",
-      "image": "assets/pokemon/684.png",
-      "sprite": "assets/sprites/684.png"
-    },
-    {
-      "id": 685,
-      "slug": "slurpuff",
-      "name": "Slurpuff",
-      "image": "assets/pokemon/685.png",
-      "sprite": "assets/sprites/685.png"
-    },
-    {
-      "id": 686,
-      "slug": "inkay",
-      "name": "Inkay",
-      "image": "assets/pokemon/686.png",
-      "sprite": "assets/sprites/686.png"
-    },
-    {
-      "id": 687,
-      "slug": "malamar",
-      "name": "Malamar",
-      "image": "assets/pokemon/687.png",
-      "sprite": "assets/sprites/687.png"
-    },
-    {
-      "id": 688,
-      "slug": "binacle",
-      "name": "Binacle",
-      "image": "assets/pokemon/688.png",
-      "sprite": "assets/sprites/688.png"
-    },
-    {
-      "id": 689,
-      "slug": "barbaracle",
-      "name": "Barbaracle",
-      "image": "assets/pokemon/689.png",
-      "sprite": "assets/sprites/689.png"
-    },
-    {
-      "id": 690,
-      "slug": "skrelp",
-      "name": "Skrelp",
-      "image": "assets/pokemon/690.png",
-      "sprite": "assets/sprites/690.png"
-    },
-    {
-      "id": 691,
-      "slug": "dragalge",
-      "name": "Dragalge",
-      "image": "assets/pokemon/691.png",
-      "sprite": "assets/sprites/691.png"
-    },
-    {
-      "id": 692,
-      "slug": "clauncher",
-      "name": "Clauncher",
-      "image": "assets/pokemon/692.png",
-      "sprite": "assets/sprites/692.png"
-    },
-    {
-      "id": 693,
-      "slug": "clawitzer",
-      "name": "Clawitzer",
-      "image": "assets/pokemon/693.png",
-      "sprite": "assets/sprites/693.png"
-    },
-    {
-      "id": 694,
-      "slug": "helioptile",
-      "name": "Helioptile",
-      "image": "assets/pokemon/694.png",
-      "sprite": "assets/sprites/694.png"
-    },
-    {
-      "id": 695,
-      "slug": "heliolisk",
-      "name": "Heliolisk",
-      "image": "assets/pokemon/695.png",
-      "sprite": "assets/sprites/695.png"
-    },
-    {
-      "id": 696,
-      "slug": "tyrunt",
-      "name": "Tyrunt",
-      "image": "assets/pokemon/696.png",
-      "sprite": "assets/sprites/696.png"
-    },
-    {
-      "id": 697,
-      "slug": "tyrantrum",
-      "name": "Tyrantrum",
-      "image": "assets/pokemon/697.png",
-      "sprite": "assets/sprites/697.png"
-    },
-    {
-      "id": 698,
-      "slug": "amaura",
-      "name": "Amaura",
-      "image": "assets/pokemon/698.png",
-      "sprite": "assets/sprites/698.png"
-    },
-    {
-      "id": 699,
-      "slug": "aurorus",
-      "name": "Aurorus",
-      "image": "assets/pokemon/699.png",
-      "sprite": "assets/sprites/699.png"
-    },
-    {
-      "id": 700,
-      "slug": "sylveon",
-      "name": "Sylveon",
-      "image": "assets/pokemon/700.png",
-      "sprite": "assets/sprites/700.png"
-    },
-    {
-      "id": 701,
-      "slug": "hawlucha",
-      "name": "Hawlucha",
-      "image": "assets/pokemon/701.png",
-      "sprite": "assets/sprites/701.png"
-    },
-    {
-      "id": 702,
-      "slug": "dedenne",
-      "name": "Dedenne",
-      "image": "assets/pokemon/702.png",
-      "sprite": "assets/sprites/702.png"
-    },
-    {
-      "id": 703,
-      "slug": "carbink",
-      "name": "Carbink",
-      "image": "assets/pokemon/703.png",
-      "sprite": "assets/sprites/703.png"
-    },
-    {
-      "id": 704,
-      "slug": "goomy",
-      "name": "Goomy",
-      "image": "assets/pokemon/704.png",
-      "sprite": "assets/sprites/704.png"
-    },
-    {
-      "id": 705,
-      "slug": "sliggoo",
-      "name": "Sliggoo",
-      "image": "assets/pokemon/705.png",
-      "sprite": "assets/sprites/705.png"
-    },
-    {
-      "id": 706,
-      "slug": "goodra",
-      "name": "Goodra",
-      "image": "assets/pokemon/706.png",
-      "sprite": "assets/sprites/706.png"
-    },
-    {
-      "id": 707,
-      "slug": "klefki",
-      "name": "Klefki",
-      "image": "assets/pokemon/707.png",
-      "sprite": "assets/sprites/707.png"
-    },
-    {
-      "id": 708,
-      "slug": "phantump",
-      "name": "Phantump",
-      "image": "assets/pokemon/708.png",
-      "sprite": "assets/sprites/708.png"
-    },
-    {
-      "id": 709,
-      "slug": "trevenant",
-      "name": "Trevenant",
-      "image": "assets/pokemon/709.png",
-      "sprite": "assets/sprites/709.png"
-    },
-    {
-      "id": 710,
-      "slug": "pumpkaboo",
-      "name": "Pumpkaboo",
-      "image": "assets/pokemon/710.png",
-      "sprite": "assets/sprites/710.png"
-    },
-    {
-      "id": 711,
-      "slug": "gourgeist",
-      "name": "Gourgeist",
-      "image": "assets/pokemon/711.png",
-      "sprite": "assets/sprites/711.png"
-    },
-    {
-      "id": 712,
-      "slug": "bergmite",
-      "name": "Bergmite",
-      "image": "assets/pokemon/712.png",
-      "sprite": "assets/sprites/712.png"
-    },
-    {
-      "id": 713,
-      "slug": "avalugg",
-      "name": "Avalugg",
-      "image": "assets/pokemon/713.png",
-      "sprite": "assets/sprites/713.png"
-    },
-    {
-      "id": 714,
-      "slug": "noibat",
-      "name": "Noibat",
-      "image": "assets/pokemon/714.png",
-      "sprite": "assets/sprites/714.png"
-    },
-    {
-      "id": 715,
-      "slug": "noivern",
-      "name": "Noivern",
-      "image": "assets/pokemon/715.png",
-      "sprite": "assets/sprites/715.png"
-    },
-    {
-      "id": 716,
-      "slug": "xerneas",
-      "name": "Xerneas",
-      "image": "assets/pokemon/716.png",
-      "sprite": "assets/sprites/716.png"
-    },
-    {
-      "id": 717,
-      "slug": "yveltal",
-      "name": "Yveltal",
-      "image": "assets/pokemon/717.png",
-      "sprite": "assets/sprites/717.png"
-    },
-    {
-      "id": 718,
-      "slug": "zygarde",
-      "name": "Zygarde",
-      "image": "assets/pokemon/718.png",
-      "sprite": "assets/sprites/718.png"
-    },
-    {
-      "id": 719,
-      "slug": "diancie",
-      "name": "Diancie",
-      "image": "assets/pokemon/719.png",
-      "sprite": "assets/sprites/719.png"
-    },
-    {
-      "id": 720,
-      "slug": "hoopa",
-      "name": "Hoopa",
-      "image": "assets/pokemon/720.png",
-      "sprite": "assets/sprites/720.png"
-    },
-    {
-      "id": 721,
-      "slug": "volcanion",
-      "name": "Volcanion",
-      "image": "assets/pokemon/721.png",
-      "sprite": "assets/sprites/721.png"
-    }
-  ]
-}
+{"generation":6,"pokemon":[
+{"id":650,"slug":"chespin","name":"Chespin","image":"assets/pokemon/650.png","sprite":"assets/sprites/650.png","types":["Grass"],"stats":[56,61,65,48,45,38],"legendary":false,"mythical":false},
+{"id":651,"slug":"quilladin","name":"Quilladin","image":"assets/pokemon/651.png","sprite":"assets/sprites/651.png","types":["Grass"],"stats":[61,78,95,56,58,57],"legendary":false,"mythical":false},
+{"id":652,"slug":"chesnaught","name":"Chesnaught","image":"assets/pokemon/652.png","sprite":"assets/sprites/652.png","types":["Grass","Fighting"],"stats":[88,107,122,74,75,64],"legendary":false,"mythical":false},
+{"id":653,"slug":"fennekin","name":"Fennekin","image":"assets/pokemon/653.png","sprite":"assets/sprites/653.png","types":["Fire"],"stats":[40,45,40,62,60,60],"legendary":false,"mythical":false},
+{"id":654,"slug":"braixen","name":"Braixen","image":"assets/pokemon/654.png","sprite":"assets/sprites/654.png","types":["Fire"],"stats":[59,59,58,90,70,73],"legendary":false,"mythical":false},
+{"id":655,"slug":"delphox","name":"Delphox","image":"assets/pokemon/655.png","sprite":"assets/sprites/655.png","types":["Fire","Psychic"],"stats":[75,69,72,114,100,104],"legendary":false,"mythical":false},
+{"id":656,"slug":"froakie","name":"Froakie","image":"assets/pokemon/656.png","sprite":"assets/sprites/656.png","types":["Water"],"stats":[41,56,40,62,44,71],"legendary":false,"mythical":false},
+{"id":657,"slug":"frogadier","name":"Frogadier","image":"assets/pokemon/657.png","sprite":"assets/sprites/657.png","types":["Water"],"stats":[54,63,52,83,56,97],"legendary":false,"mythical":false},
+{"id":658,"slug":"greninja","name":"Greninja","image":"assets/pokemon/658.png","sprite":"assets/sprites/658.png","types":["Water","Dark"],"stats":[72,95,67,103,71,122],"legendary":false,"mythical":false},
+{"id":659,"slug":"bunnelby","name":"Bunnelby","image":"assets/pokemon/659.png","sprite":"assets/sprites/659.png","types":["Normal"],"stats":[38,36,38,32,36,57],"legendary":false,"mythical":false},
+{"id":660,"slug":"diggersby","name":"Diggersby","image":"assets/pokemon/660.png","sprite":"assets/sprites/660.png","types":["Normal","Ground"],"stats":[85,56,77,50,77,78],"legendary":false,"mythical":false},
+{"id":661,"slug":"fletchling","name":"Fletchling","image":"assets/pokemon/661.png","sprite":"assets/sprites/661.png","types":["Normal","Flying"],"stats":[45,50,43,40,38,62],"legendary":false,"mythical":false},
+{"id":662,"slug":"fletchinder","name":"Fletchinder","image":"assets/pokemon/662.png","sprite":"assets/sprites/662.png","types":["Fire","Flying"],"stats":[62,73,55,56,52,84],"legendary":false,"mythical":false},
+{"id":663,"slug":"talonflame","name":"Talonflame","image":"assets/pokemon/663.png","sprite":"assets/sprites/663.png","types":["Fire","Flying"],"stats":[78,81,71,74,69,126],"legendary":false,"mythical":false},
+{"id":664,"slug":"scatterbug","name":"Scatterbug","image":"assets/pokemon/664.png","sprite":"assets/sprites/664.png","types":["Bug"],"stats":[38,35,40,27,25,35],"legendary":false,"mythical":false},
+{"id":665,"slug":"spewpa","name":"Spewpa","image":"assets/pokemon/665.png","sprite":"assets/sprites/665.png","types":["Bug"],"stats":[45,22,60,27,30,29],"legendary":false,"mythical":false},
+{"id":666,"slug":"vivillon","name":"Vivillon","image":"assets/pokemon/666.png","sprite":"assets/sprites/666.png","types":["Bug","Flying"],"stats":[80,52,50,90,50,89],"legendary":false,"mythical":false},
+{"id":667,"slug":"litleo","name":"Litleo","image":"assets/pokemon/667.png","sprite":"assets/sprites/667.png","types":["Fire","Normal"],"stats":[62,50,58,73,54,72],"legendary":false,"mythical":false},
+{"id":668,"slug":"pyroar","name":"Pyroar","image":"assets/pokemon/668.png","sprite":"assets/sprites/668.png","types":["Fire","Normal"],"stats":[86,68,72,109,66,106],"legendary":false,"mythical":false},
+{"id":669,"slug":"flabebe","name":"Flabébé","image":"assets/pokemon/669.png","sprite":"assets/sprites/669.png","types":["Fairy"],"stats":[44,38,39,61,79,42],"legendary":false,"mythical":false},
+{"id":670,"slug":"floette","name":"Floette","image":"assets/pokemon/670.png","sprite":"assets/sprites/670.png","types":["Fairy"],"stats":[54,45,47,75,98,52],"legendary":false,"mythical":false},
+{"id":671,"slug":"florges","name":"Florges","image":"assets/pokemon/671.png","sprite":"assets/sprites/671.png","types":["Fairy"],"stats":[78,65,68,112,154,75],"legendary":false,"mythical":false},
+{"id":672,"slug":"skiddo","name":"Skiddo","image":"assets/pokemon/672.png","sprite":"assets/sprites/672.png","types":["Grass"],"stats":[66,65,48,62,57,52],"legendary":false,"mythical":false},
+{"id":673,"slug":"gogoat","name":"Gogoat","image":"assets/pokemon/673.png","sprite":"assets/sprites/673.png","types":["Grass"],"stats":[123,100,62,97,81,68],"legendary":false,"mythical":false},
+{"id":674,"slug":"pancham","name":"Pancham","image":"assets/pokemon/674.png","sprite":"assets/sprites/674.png","types":["Fighting"],"stats":[67,82,62,46,48,43],"legendary":false,"mythical":false},
+{"id":675,"slug":"pangoro","name":"Pangoro","image":"assets/pokemon/675.png","sprite":"assets/sprites/675.png","types":["Fighting","Dark"],"stats":[95,124,78,69,71,58],"legendary":false,"mythical":false},
+{"id":676,"slug":"furfrou","name":"Furfrou","image":"assets/pokemon/676.png","sprite":"assets/sprites/676.png","types":["Normal"],"stats":[75,80,60,65,90,102],"legendary":false,"mythical":false},
+{"id":677,"slug":"espurr","name":"Espurr","image":"assets/pokemon/677.png","sprite":"assets/sprites/677.png","types":["Psychic"],"stats":[62,48,54,63,60,68],"legendary":false,"mythical":false},
+{"id":678,"slug":"meowstic","name":"Meowstic","image":"assets/pokemon/678.png","sprite":"assets/sprites/678.png","types":["Psychic"],"stats":[74,48,76,83,81,104],"legendary":false,"mythical":false},
+{"id":679,"slug":"honedge","name":"Honedge","image":"assets/pokemon/679.png","sprite":"assets/sprites/679.png","types":["Steel","Ghost"],"stats":[45,80,100,35,37,28],"legendary":false,"mythical":false},
+{"id":680,"slug":"doublade","name":"Doublade","image":"assets/pokemon/680.png","sprite":"assets/sprites/680.png","types":["Steel","Ghost"],"stats":[59,110,150,45,49,35],"legendary":false,"mythical":false},
+{"id":681,"slug":"aegislash","name":"Aegislash","image":"assets/pokemon/681.png","sprite":"assets/sprites/681.png","types":["Steel","Ghost"],"stats":[60,50,140,50,140,60],"legendary":false,"mythical":false},
+{"id":682,"slug":"spritzee","name":"Spritzee","image":"assets/pokemon/682.png","sprite":"assets/sprites/682.png","types":["Fairy"],"stats":[78,52,60,63,65,23],"legendary":false,"mythical":false},
+{"id":683,"slug":"aromatisse","name":"Aromatisse","image":"assets/pokemon/683.png","sprite":"assets/sprites/683.png","types":["Fairy"],"stats":[101,72,72,99,89,29],"legendary":false,"mythical":false},
+{"id":684,"slug":"swirlix","name":"Swirlix","image":"assets/pokemon/684.png","sprite":"assets/sprites/684.png","types":["Fairy"],"stats":[62,48,66,59,57,49],"legendary":false,"mythical":false},
+{"id":685,"slug":"slurpuff","name":"Slurpuff","image":"assets/pokemon/685.png","sprite":"assets/sprites/685.png","types":["Fairy"],"stats":[82,80,86,85,75,72],"legendary":false,"mythical":false},
+{"id":686,"slug":"inkay","name":"Inkay","image":"assets/pokemon/686.png","sprite":"assets/sprites/686.png","types":["Dark","Psychic"],"stats":[53,54,53,37,46,45],"legendary":false,"mythical":false},
+{"id":687,"slug":"malamar","name":"Malamar","image":"assets/pokemon/687.png","sprite":"assets/sprites/687.png","types":["Dark","Psychic"],"stats":[86,92,88,68,75,73],"legendary":false,"mythical":false},
+{"id":688,"slug":"binacle","name":"Binacle","image":"assets/pokemon/688.png","sprite":"assets/sprites/688.png","types":["Rock","Water"],"stats":[42,52,67,39,56,50],"legendary":false,"mythical":false},
+{"id":689,"slug":"barbaracle","name":"Barbaracle","image":"assets/pokemon/689.png","sprite":"assets/sprites/689.png","types":["Rock","Water"],"stats":[72,105,115,54,86,68],"legendary":false,"mythical":false},
+{"id":690,"slug":"skrelp","name":"Skrelp","image":"assets/pokemon/690.png","sprite":"assets/sprites/690.png","types":["Poison","Water"],"stats":[50,60,60,60,60,30],"legendary":false,"mythical":false},
+{"id":691,"slug":"dragalge","name":"Dragalge","image":"assets/pokemon/691.png","sprite":"assets/sprites/691.png","types":["Poison","Dragon"],"stats":[65,75,90,97,123,44],"legendary":false,"mythical":false},
+{"id":692,"slug":"clauncher","name":"Clauncher","image":"assets/pokemon/692.png","sprite":"assets/sprites/692.png","types":["Water"],"stats":[50,53,62,58,63,44],"legendary":false,"mythical":false},
+{"id":693,"slug":"clawitzer","name":"Clawitzer","image":"assets/pokemon/693.png","sprite":"assets/sprites/693.png","types":["Water"],"stats":[71,73,88,120,89,59],"legendary":false,"mythical":false},
+{"id":694,"slug":"helioptile","name":"Helioptile","image":"assets/pokemon/694.png","sprite":"assets/sprites/694.png","types":["Electric","Normal"],"stats":[44,38,33,61,43,70],"legendary":false,"mythical":false},
+{"id":695,"slug":"heliolisk","name":"Heliolisk","image":"assets/pokemon/695.png","sprite":"assets/sprites/695.png","types":["Electric","Normal"],"stats":[62,55,52,109,94,109],"legendary":false,"mythical":false},
+{"id":696,"slug":"tyrunt","name":"Tyrunt","image":"assets/pokemon/696.png","sprite":"assets/sprites/696.png","types":["Rock","Dragon"],"stats":[58,89,77,45,45,48],"legendary":false,"mythical":false},
+{"id":697,"slug":"tyrantrum","name":"Tyrantrum","image":"assets/pokemon/697.png","sprite":"assets/sprites/697.png","types":["Rock","Dragon"],"stats":[82,121,119,69,59,71],"legendary":false,"mythical":false},
+{"id":698,"slug":"amaura","name":"Amaura","image":"assets/pokemon/698.png","sprite":"assets/sprites/698.png","types":["Rock","Ice"],"stats":[77,59,50,67,63,46],"legendary":false,"mythical":false},
+{"id":699,"slug":"aurorus","name":"Aurorus","image":"assets/pokemon/699.png","sprite":"assets/sprites/699.png","types":["Rock","Ice"],"stats":[123,77,72,99,92,58],"legendary":false,"mythical":false},
+{"id":700,"slug":"sylveon","name":"Sylveon","image":"assets/pokemon/700.png","sprite":"assets/sprites/700.png","types":["Fairy"],"stats":[95,65,65,110,130,60],"legendary":false,"mythical":false},
+{"id":701,"slug":"hawlucha","name":"Hawlucha","image":"assets/pokemon/701.png","sprite":"assets/sprites/701.png","types":["Fighting","Flying"],"stats":[78,92,75,74,63,118],"legendary":false,"mythical":false},
+{"id":702,"slug":"dedenne","name":"Dedenne","image":"assets/pokemon/702.png","sprite":"assets/sprites/702.png","types":["Electric","Fairy"],"stats":[67,58,57,81,67,101],"legendary":false,"mythical":false},
+{"id":703,"slug":"carbink","name":"Carbink","image":"assets/pokemon/703.png","sprite":"assets/sprites/703.png","types":["Rock","Fairy"],"stats":[50,50,150,50,150,50],"legendary":false,"mythical":false},
+{"id":704,"slug":"goomy","name":"Goomy","image":"assets/pokemon/704.png","sprite":"assets/sprites/704.png","types":["Dragon"],"stats":[45,50,35,55,75,40],"legendary":false,"mythical":false},
+{"id":705,"slug":"sliggoo","name":"Sliggoo","image":"assets/pokemon/705.png","sprite":"assets/sprites/705.png","types":["Dragon"],"stats":[68,75,53,83,113,60],"legendary":false,"mythical":false},
+{"id":706,"slug":"goodra","name":"Goodra","image":"assets/pokemon/706.png","sprite":"assets/sprites/706.png","types":["Dragon"],"stats":[90,100,70,110,150,80],"legendary":false,"mythical":false},
+{"id":707,"slug":"klefki","name":"Klefki","image":"assets/pokemon/707.png","sprite":"assets/sprites/707.png","types":["Steel","Fairy"],"stats":[57,80,91,80,87,75],"legendary":false,"mythical":false},
+{"id":708,"slug":"phantump","name":"Phantump","image":"assets/pokemon/708.png","sprite":"assets/sprites/708.png","types":["Ghost","Grass"],"stats":[43,70,48,50,60,38],"legendary":false,"mythical":false},
+{"id":709,"slug":"trevenant","name":"Trevenant","image":"assets/pokemon/709.png","sprite":"assets/sprites/709.png","types":["Ghost","Grass"],"stats":[85,110,76,65,82,56],"legendary":false,"mythical":false},
+{"id":710,"slug":"pumpkaboo","name":"Pumpkaboo","image":"assets/pokemon/710.png","sprite":"assets/sprites/710.png","types":["Ghost","Grass"],"stats":[49,66,70,44,55,51],"legendary":false,"mythical":false},
+{"id":711,"slug":"gourgeist","name":"Gourgeist","image":"assets/pokemon/711.png","sprite":"assets/sprites/711.png","types":["Ghost","Grass"],"stats":[65,90,122,58,75,84],"legendary":false,"mythical":false},
+{"id":712,"slug":"bergmite","name":"Bergmite","image":"assets/pokemon/712.png","sprite":"assets/sprites/712.png","types":["Ice"],"stats":[55,69,85,32,35,28],"legendary":false,"mythical":false},
+{"id":713,"slug":"avalugg","name":"Avalugg","image":"assets/pokemon/713.png","sprite":"assets/sprites/713.png","types":["Ice"],"stats":[95,117,184,44,46,28],"legendary":false,"mythical":false},
+{"id":714,"slug":"noibat","name":"Noibat","image":"assets/pokemon/714.png","sprite":"assets/sprites/714.png","types":["Flying","Dragon"],"stats":[40,30,35,45,40,55],"legendary":false,"mythical":false},
+{"id":715,"slug":"noivern","name":"Noivern","image":"assets/pokemon/715.png","sprite":"assets/sprites/715.png","types":["Flying","Dragon"],"stats":[85,70,80,97,80,123],"legendary":false,"mythical":false},
+{"id":716,"slug":"xerneas","name":"Xerneas","image":"assets/pokemon/716.png","sprite":"assets/sprites/716.png","types":["Fairy"],"stats":[126,131,95,131,98,99],"legendary":true,"mythical":false},
+{"id":717,"slug":"yveltal","name":"Yveltal","image":"assets/pokemon/717.png","sprite":"assets/sprites/717.png","types":["Dark","Flying"],"stats":[126,131,95,131,98,99],"legendary":true,"mythical":false},
+{"id":718,"slug":"zygarde","name":"Zygarde","image":"assets/pokemon/718.png","sprite":"assets/sprites/718.png","types":["Dragon","Ground"],"stats":[108,100,121,81,95,95],"legendary":true,"mythical":false},
+{"id":719,"slug":"diancie","name":"Diancie","image":"assets/pokemon/719.png","sprite":"assets/sprites/719.png","types":["Rock","Fairy"],"stats":[50,100,150,100,150,50],"legendary":false,"mythical":true},
+{"id":720,"slug":"hoopa","name":"Hoopa","image":"assets/pokemon/720.png","sprite":"assets/sprites/720.png","types":["Psychic","Ghost"],"stats":[80,110,60,150,130,70],"legendary":false,"mythical":true},
+{"id":721,"slug":"volcanion","name":"Volcanion","image":"assets/pokemon/721.png","sprite":"assets/sprites/721.png","types":["Fire","Water"],"stats":[80,110,120,130,90,70],"legendary":false,"mythical":true}
+]}

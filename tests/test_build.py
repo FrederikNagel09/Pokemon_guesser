@@ -27,9 +27,18 @@ def fake_fetch(url: str) -> dict[str, Any]:
     pid = int(url.rstrip("/").rsplit("/", 1)[1])
     slug, name = SPECIES[pid]
     if "/pokemon-species/" in url:
-        return {"name": slug, "names": [{"language": {"name": "ja"}, "name": "x"}, {"language": {"name": "en"}, "name": name}]}
+        names = [{"language": {"name": "ja"}, "name": "x"}, {"language": {"name": "en"}, "name": name}]
+        return {"name": slug, "names": names, "is_legendary": pid == 3, "is_mythical": False}
     sprite = None if pid == 29 else f"https://sprite/{pid}.png"  # 29 has no sprite: falls back to artwork
-    return {"name": slug, "sprites": {"front_default": sprite, "other": {"official-artwork": {"front_default": f"https://img/{pid}.png"}}}}
+    return {
+        "name": slug,
+        "sprites": {"front_default": sprite, "other": {"official-artwork": {"front_default": f"https://img/{pid}.png"}}},
+        "types": [{"slot": 2, "type": {"name": "poison"}}, {"slot": 1, "type": {"name": "grass"}}],
+        "stats": [
+            {"stat": {"name": n}, "base_stat": i}
+            for i, n in enumerate(["speed", "hp", "attack", "defense", "special-attack", "special-defense"])
+        ],
+    }
 
 
 def test_species_ids_sorted() -> None:
@@ -65,7 +74,12 @@ def test_build_and_write(tmp_path: Path) -> None:
         "name": "Nidoran♀",
         "image": "assets/pokemon/29.png",
         "sprite": "assets/pokemon/29.png",
+        "types": ["Grass", "Poison"],
+        "stats": [1, 2, 3, 4, 5, 0],
+        "legendary": False,
+        "mythical": False,
     }
+    assert entries[1]["legendary"] is True
     assert entries[0]["sprite"] == "assets/sprites/1.png"
     assert downloads[:2] == [
         ("https://img/1.png", tmp_path / "assets/pokemon/1.png"),
@@ -76,6 +90,7 @@ def test_build_and_write(tmp_path: Path) -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["generation"] == 1
     assert data["pokemon"][2]["name"] == "Nidoran♀"
+    assert path.read_text(encoding="utf-8").count("\n") == 5  # header, one line per entry, closing line
 
 
 def test_sprite_url_missing_is_none() -> None:

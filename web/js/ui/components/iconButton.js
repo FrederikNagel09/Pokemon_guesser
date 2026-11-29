@@ -52,3 +52,26 @@ export function dexIcon() {
     svg("path", { d: "M9 8h6" }),
   ]);
 }
+
+/**
+ * Build a filter (funnel) icon.
+ * @returns {SVGElement} Decorative <svg> element.
+ */
+export function filterIcon() {
+  const attrs = { fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  return svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, "aria-hidden": "true", focusable: "false", ...attrs }, [svg("path", { d: "M4 5h16l-6 7v6l-4 2v-8z" })]);
+}
+
+/**
+ * Build a team (group of people) icon.
+ * @returns {SVGElement} Decorative <svg> element.
+ */
+export function teamIcon() {
+  const attrs = { fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  return svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, "aria-hidden": "true", focusable: "false", ...attrs }, [
+    svg("circle", { cx: 9, cy: 8, r: 3 }),
+    svg("path", { d: "M3 20a6 6 0 0 1 12 0" }),
+    svg("circle", { cx: 17, cy: 9, r: 2.5 }),
+    svg("path", { d: "M16 14a5 5 0 0 1 6 5" }),
+  ]);
+}

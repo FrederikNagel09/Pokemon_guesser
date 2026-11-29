@@ -80,3 +80,19 @@ test("number target uses random MC choices, name target uses neighbours", () => 
   assert.equal(far("name"), false);
   assert.equal(far("number"), true);
 });
+
+test("history records each answer in order", () => {
+  const s = new GameSession(all, { difficulty: "easy", format: "ft", rng: createRng(1), count: 3 });
+  s.answer(s.round.pokemon.slug);
+  s.next();
+  s.answer(all.find((p) => p.slug !== s.round.pokemon.slug).slug);
+  assert.deepEqual(s.history, [true, false]);
+});
+
+test("silhouette uses name neighbours as choices, like name", () => {
+  const s = new GameSession(all, { difficulty: "easy", format: "mc", target: "silhouette", rng: createRng(4) });
+  const { pokemon, choices } = s.round;
+  assert.ok(choices.some((c) => c.slug === pokemon.slug));
+  // Name choices are Pokédex neighbours; random number choices would usually be far apart
+  assert.ok(choices.every((c) => Math.abs(c.id - pokemon.id) <= 6));
+});

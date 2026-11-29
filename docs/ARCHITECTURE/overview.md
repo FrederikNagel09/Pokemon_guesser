@@ -11,3 +11,4 @@ Et Pokémon-gættespil til iPhone. Et Python-script henter data fra PokéAPI og 
 | Web-app | [web_app.md](web_app.md) | Core-logik, services og UI (vanilla JS) |
 | PWA og deploy | [pwa.md](pwa.md) | Manifest, service worker, ikoner og GitHub Pages |
 | Pokédex | [pokedex.md](pokedex.md) | Oversigt over alle pokémon og infoside pr. pokémon (`dex{n}.json`, sprites) |
+| Team builder | [team_builder.md](team_builder.md) | Hold på seks: forsvar, dækning og move-optimizer (`team.js`, `moveOptimizer.js`) |
