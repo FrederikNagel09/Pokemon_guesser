@@ -14,6 +14,18 @@ export function trophyIcon() {
 }
 
 /**
+ * Build a progression (bar chart) icon.
+ * @returns {SVGElement} Decorative <svg> element.
+ */
+export function progressIcon() {
+  const attrs = { fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  return svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, "aria-hidden": "true", focusable: "false", ...attrs }, [
+    svg("path", { d: "M4 20h16" }),
+    svg("path", { d: "M7 16v-4M12 16V8M17 16V5" }),
+  ]);
+}
+
+/**
  * Build an icon-only button.
  * @param {{label: string, icon: SVGElement, onClick: () => void}} options Accessible label, icon node and click handler.
  * @returns {HTMLButtonElement} The button.

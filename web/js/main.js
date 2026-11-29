@@ -8,6 +8,7 @@ import game from "./ui/screens/game.js";
 import leaderboard from "./ui/screens/leaderboard.js";
 import pokedexScreen from "./ui/screens/pokedex.js";
 import pokemonScreen from "./ui/screens/pokemon.js";
+import progress from "./ui/screens/progress.js";
 import results from "./ui/screens/results.js";
 import start from "./ui/screens/start.js";
 import { createRouter } from "./ui/router.js";
@@ -23,7 +24,7 @@ async function boot() {
   requestPersistence();
   try {
     const pokedex = await loadGenerations(GENERATIONS);
-    createRouter(app, { start, game, results, leaderboard, duel, pokedex: pokedexScreen, pokemon: pokemonScreen, team }, { pokedex, storage: createStorage() }).show("start");
+    createRouter(app, { start, game, results, leaderboard, duel, pokedex: pokedexScreen, pokemon: pokemonScreen, team, progress }, { pokedex, storage: createStorage() }).show("start");
   } catch (err) {
     console.error(err); // surface the real cause; the message below is generic
     app.replaceChildren(el("div", { class: "state-message", text: "Could not load Pokémon data" }));

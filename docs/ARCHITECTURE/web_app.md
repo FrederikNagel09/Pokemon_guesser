@@ -1,15 +1,15 @@
 # Web-app (`web/`)
 
-Status: implementeret (designsystem, app-skal, router, core-logik, services, startside, spilskærm med MC, FT og Quick Round, spillelængde, silhuet, daily challenge, stat duel, navnedialog, afbrydelse, slutskærm, leaderboard, Pokédex og team builder).
+Status: implementeret (designsystem, app-skal, router, core-logik, services, startside, spilskærm med MC, FT og Quick Round, spillelængde, silhuet, daily challenge, stat duel, navnedialog, afbrydelse, slutskærm, leaderboard, progression, Pokédex og team builder).
 
 ## Principper
 Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relative stier overalt (Pages serverer under `/<repo>/`). Ingen `innerHTML` med data: DOM bygges via `ui/dom.js`.
 
 ## Lag
 - **`js/config.js`:** eneste kilde til sværhedsgrader, formater, mål, spillelængder (`LENGTHS`), generationer, standardvalg (`DEFAULT_SETTINGS`), daily (`DAILY`), stat duel (`DUEL_STATS`, `DUEL_REVEAL_MS`), feedback-tider, leaderboard-grænse, navnelængde og storage-nøgler.
-- **`js/core/`:** ren logik uden DOM: `random`, `masks`, `choices`, `search`, `session`, `ranking`, `format`, `entry`, `generations`, `settings`, `daily`, `duel`, `dex`, `dexFilter` (se [pokedex.md](pokedex.md)), `team`, `moveOptimizer` (se [team_builder.md](team_builder.md)). Testes med `node --test` i `web/tests/`.
+- **`js/core/`:** ren logik uden DOM: `random`, `masks`, `choices`, `search`, `session`, `ranking`, `format`, `entry`, `generations`, `settings`, `daily`, `duel`, `dex`, `progress`, `dexFilter` (se [pokedex.md](pokedex.md)), `team`, `moveOptimizer` (se [team_builder.md](team_builder.md)). Testes med `node --test` i `web/tests/`.
 - **`js/services/`:** `data.js` (indlæser gen-JSON og, ved behov, `dex{n}.json` via `loadDex`), `storage.js` (leaderboard, sidste navn, sidste startvalg, daily og bedste duel-streak i `localStorage`, tåler fejl), `timer.js` (pause/resume).
-- **`js/ui/`:** `router.js` (`createRouter(root, screens, ctx)`; skærme eksporterer `mount`/`unmount`), `dom.js` (`el`, `svg`, `clear`), `viewport.js` (`trackViewport`: sætter `--app-height` fra `visualViewport`), `screens/` (start, game, results, leaderboard, duel, pokedex, pokemon, team) og `components/` (pokeball, topbar, tileImage, answerChoices, answerSearch, leaderboardList, difficultyTabs, segmentTabs, nameDialog, iconButton, answerNumber, abilityCard, infoCard, itemCard, filterDialog).
+- **`js/ui/`:** `router.js` (`createRouter(root, screens, ctx)`; skærme eksporterer `mount`/`unmount`), `dom.js` (`el`, `svg`, `clear`), `viewport.js` (`trackViewport`: sætter `--app-height` fra `visualViewport`), `screens/` (start, game, results, leaderboard, progress, duel, pokedex, pokemon, team) og `components/` (pokeball, topbar, tileImage, answerChoices, answerSearch, leaderboardList, difficultyTabs, segmentTabs, nameDialog, iconButton, answerNumber, abilityCard, infoCard, itemCard, filterDialog).
 - **`css/`:** `tokens.css`, `base.css`, `components.css`, `screens.css`.
 
 ## Implementeringsnoter (trin 4–5)
@@ -21,7 +21,7 @@ Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relati
 - `main.js` kalder `requestPersistence()` og giver routeren `ctx = { pokedex, storage }` (se Generationer).
 
 ## Implementeringsnoter (trin 6)
-- `screens/start.js`: header (til venstre Pokédex-knap → `pokedex` og holdknap → `team`; pokéball, tre-linjers titel, trofæknap → `leaderboard`) og en `<form>` med radio-fieldsets bygget ud fra `DIFFICULTIES`/`FORMATS`/`TARGETS`. Valgene forudfyldes fra `storage.getLastSettings()` (se "Huskede startvalg"). Submit gemmer valgene med `setLastSettings` og kalder `router.show('game', { difficulty, format, target, gens })`.
+- `screens/start.js`: header (til venstre Pokédex-knap → `pokedex` og holdknap → `team`; pokéball, tre-linjers titel, til højre progressionsknap → `progress` og trofæknap → `leaderboard`) og en `<form>` med radio-fieldsets bygget ud fra `DIFFICULTIES`/`FORMATS`/`TARGETS`. Valgene forudfyldes fra `storage.getLastSettings()` (se "Huskede startvalg"). Submit gemmer valgene med `setLastSettings` og kalder `router.show('game', { difficulty, format, target, gens })`.
 - `components/pokeball.js` (`pokeball(size)`) og `components/iconButton.js` (`iconButton({label, icon, onClick})`, `trophyIcon()`) bygger SVG via `dom.svg`.
 
 ## Implementeringsnoter (trin 7–8)
@@ -94,11 +94,15 @@ Vanilla ES modules, ingen frameworks, intet build-step, ingen npm-pakker. Relati
 - `screens/leaderboard.js`: Name/No./Shadow og MC/FT side om side i én række (`.leaderboard-filters`, to `segmentTabs`), derunder sværhedsfanerne, så skærmen stadig har to fanerækker. Åbner på mål, format og sværhedsgrad fra `getLastSettings()` (Quick Round → MC).
 - Format-tagget i `leaderboardList.js` er overflødigt på leaderboard-skærmen, men beholdes (samme liste bruges på results).
 
+## Progression
+- `core/progress.js`: `buildProgress(entries, sizes)` laver én tavle pr. leaderboard-tavle (`TARGETS` × MC/FT (`PROGRESS_FORMATS`) × `DIFFICULTIES` = 24). Pr. generation tæller det bedste gemte løb (`correct`, maks. generationens størrelse; number tæller præcise gæt). Tavlens total = summen over gen 1–9 / alle pokémon, så 100 % kræver 100 % i alle generationer. `overall` er summen af alle tavler. `sumProgress`, `progressPercent` (rundet ned, så 100 % kun vises ved fuldført) og `playStats` (gemte spil, samlet tid, perfekte løb).
+- `screens/progress.js`: scrollbar side med "Total progression"-bar og tre stat-felter øverst, derefter pr. mål (Name/Number/Silhouette, med samlet bar) og format (MC/FT, med samlet bar) én `<details>`-række pr. sværhedsgrad. Rækken viser tavlens bar og folder ud til en bar pr. generation (`correct/total`). Data er `storage.getScores()` og generationsstørrelser fra `ctx.pokedex`.
+
 ## Interfaces
 Signaturerne står i JSDoc i hvert modul. Opdatér denne fil, når adfærd, interfaces eller afhængigheder ændres.
 
 ## Vigtige regler
-- Ingen scroll (undtagen startsiden, Pokédex-skærmene og team builder): `100dvh` / `--app-height` styret af `visualViewport`.
+- Ingen scroll (undtagen startsiden, Pokédex-skærmene, team builder og progression): `100dvh` / `--app-height` styret af `visualViewport`.
 - Leaderboard-entries gemmes under `pgg.v1.scores`, sidste navn under `pgg.v1.lastName`, sidste startvalg under `pgg.v1.lastSettings`, dagens daily under `pgg.v1.daily`, bedste duel-streak under `pgg.v1.duelBest` og team builder-holdet under `pgg.v1.team`.
 - `unmount` skal rydde timere og listeners.
 
@@ -106,7 +110,7 @@ Signaturerne står i JSDoc i hvert modul. Opdatér denne fil, når adfærd, inte
 Data fra `web/data/gen1.json` … `gen9.json` (se [data_fetcher.md](data_fetcher.md)).
 
 ## Bootstrap (`main.js`)
-Starter `trackViewport()`, indlæser gen 1–9 via `loadGenerations` og opretter routeren med `ctx = { pokedex, storage }`. Fejler indlæsningen, vises "Could not load Pokémon data". Alle otte skærme (start, game, results, leaderboard, duel, pokedex, pokemon, team) er ægte.
+Starter `trackViewport()`, indlæser gen 1–9 via `loadGenerations` og opretter routeren med `ctx = { pokedex, storage }`. Fejler indlæsningen, vises "Could not load Pokémon data". Alle ni skærme (start, game, results, leaderboard, progress, duel, pokedex, pokemon, team) er ægte.
 
 ## CSS
 `tokens.css` (custom properties), `base.css` (reset, `#app` med `--app-height` og safe-area-padding, ingen scroll), `components.css` (btn, icon-btn, topbar, choice-card, tabs, leaderboard-row, dialog, tile-image), `screens.css` (spilskærmens 10/50/40-grid).

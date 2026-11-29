@@ -1,5 +1,5 @@
 // Bump CACHE on every deploy so clients drop the old shell.
-const CACHE = "pgg-v14";
+const CACHE = "pgg-v15";
 const SHELL = [
     "./",
     "./index.html",
@@ -32,6 +32,7 @@ const SHELL = [
     "./js/core/format.js",
     "./js/core/generations.js",
     "./js/core/masks.js",
+    "./js/core/progress.js",
     "./js/core/random.js",
     "./js/core/ranking.js",
     "./js/core/search.js",
@@ -65,6 +66,7 @@ const SHELL = [
     "./js/ui/screens/pokedex.js",
     "./js/ui/screens/team.js",
     "./js/ui/screens/pokemon.js",
+    "./js/ui/screens/progress.js",
     "./js/ui/screens/results.js",
     "./js/ui/screens/start.js",
     "./js/ui/viewport.js",

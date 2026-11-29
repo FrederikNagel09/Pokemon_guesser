@@ -2,7 +2,7 @@ import { DIFFICULTIES, FORMATS, GENERATIONS, LENGTHS, TARGETS } from "../../conf
 import { dailyKey } from "../../core/daily.js";
 import { starters } from "../../core/generations.js";
 import { el } from "../dom.js";
-import { dexIcon, iconButton, teamIcon, trophyIcon } from "../components/iconButton.js";
+import { dexIcon, iconButton, progressIcon, teamIcon, trophyIcon } from "../components/iconButton.js";
 import { pokeball } from "../components/pokeball.js";
 
 /**
@@ -98,7 +98,10 @@ export default {
         iconButton({ label: "Pokédex", icon: dexIcon(), onClick: () => ctx.router.show("pokedex") }),
         iconButton({ label: "Team builder", icon: teamIcon(), onClick: () => ctx.router.show("team") }),
       ]),
-      el("div", { class: "start-header__action" }, [iconButton({ label: "Leaderboard", icon: trophyIcon(), onClick: () => ctx.router.show("leaderboard") })]),
+      el("div", { class: "start-header__action" }, [
+        iconButton({ label: "Progression", icon: progressIcon(), onClick: () => ctx.router.show("progress") }),
+        iconButton({ label: "Leaderboard", icon: trophyIcon(), onClick: () => ctx.router.show("leaderboard") }),
+      ]),
       pokeball(64),
       el("h1", { class: "start-title" }, [el("span", { text: "Pokemon" }), el("span", { text: "Guessing" }), el("span", { text: "Game" })]),
     ]);
