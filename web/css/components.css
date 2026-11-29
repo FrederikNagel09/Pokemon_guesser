@@ -143,8 +143,8 @@
 .tile-image {
   position: relative;
   aspect-ratio: 1;
-  max-height: 100%;
-  max-width: 100%;
+  max-height: 88%; /* a bit smaller than the row */
+  max-width: 88%;
 }
 
 .tile-image img {
@@ -158,6 +158,41 @@
   inset: 0;
   display: grid;
   grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+}
+
+/* Clue and wrong-answer text sit over the top of the image, thick black edge for legibility */
+.tile-image__overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-1);
+  text-align: center;
+  line-height: 1.1;
+  font-weight: 800;
+  -webkit-text-stroke: 6px var(--color-black);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
+.tile-image__hint {
+  font-size: clamp(1.125rem, 6vw, 1.75rem);
+}
+
+.tile-image__answer {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-1);
+}
+
+.tile-image__answer-label {
+  font-size: clamp(1.125rem, 6vw, 1.75rem);
+}
+
+.tile-image__answer-value {
+  color: var(--color-success);
+  font-size: clamp(1.75rem, 10vw, 3rem); /* bigger than the label */
 }
 
 .tile-image__tile--hidden {
@@ -240,13 +275,24 @@
   outline: 1px solid var(--color-text);
 }
 
-.search__note {
-  position: absolute;
-  top: 56px;
-  left: 0;
-  right: 0;
-  color: var(--color-success);
-  text-align: center;
+/* Free text, number target: input with a same-height "Guess" button on its right */
+.number {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.number__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.number__guess {
+  height: 48px;
+}
+
+.number__guess:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Dialog contents */
@@ -274,6 +320,52 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--space-2);
+}
+
+/* Ability info card: lighter, taller; centered title over a black rule, small ✕ top right */
+.ability-card {
+  min-height: 260px;
+  background: var(--color-surface-3);
+}
+
+/* Column layout so the text can fill the space under the rule; only while open */
+.ability-card[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ability-card__head {
+  display: grid;
+  grid-template-columns: 24px 1fr 24px; /* empty left column keeps the title centered */
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-black);
+}
+
+.ability-card__title {
+  grid-column: 2;
+  text-align: center;
+}
+
+.ability-card__head .icon-btn {
+  grid-column: 3;
+  justify-self: end;
+  width: 24px;
+  height: 24px;
+  outline: none; /* modal autofocuses ✕; no focus ring */
+}
+
+.ability-card__head .icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ability-card__text {
+  flex: 1;
+  display: flex;
+  align-items: center; /* vertically centered between the rule and the card bottom */
+  margin: var(--space-5) var(--space-4) 0; /* top gap = card's bottom padding, so it's truly centered */
+  line-height: 1.5;
 }
 
 /* Leaderboard row parts */
@@ -360,3 +452,39 @@
   gap: 2px;
   font-size: 0.75rem;
 }
+
+/* Type badge: colour per type via data-type */
+.type-badge {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--type-color, var(--color-surface-2));
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  -webkit-text-stroke: 2px rgb(0 0 0 / 0.6);
+  paint-order: stroke fill;
+}
+
+/* Damage multiplier inside a badge (Weaknesses / Resists) */
+.type-badge__mult {
+  font-variant-numeric: tabular-nums;
+}
+
+.type-badge[data-type="normal"] { --type-color: #9fa19f; }
+.type-badge[data-type="fire"] { --type-color: #e62829; }
+.type-badge[data-type="water"] { --type-color: #2980ef; }
+.type-badge[data-type="grass"] { --type-color: #3fa129; }
+.type-badge[data-type="electric"] { --type-color: #fac000; }
+.type-badge[data-type="ice"] { --type-color: #3dcef3; }
+.type-badge[data-type="fighting"] { --type-color: #ff8000; }
+.type-badge[data-type="poison"] { --type-color: #9141cb; }
+.type-badge[data-type="ground"] { --type-color: #915121; }
+.type-badge[data-type="flying"] { --type-color: #81b9ef; }
+.type-badge[data-type="psychic"] { --type-color: #ef4179; }
+.type-badge[data-type="bug"] { --type-color: #91a119; }
+.type-badge[data-type="rock"] { --type-color: #afa981; }
+.type-badge[data-type="ghost"] { --type-color: #704170; }
+.type-badge[data-type="dragon"] { --type-color: #5060e1; }
+.type-badge[data-type="dark"] { --type-color: #624d4e; }
+.type-badge[data-type="steel"] { --type-color: #60a1b8; }
+.type-badge[data-type="fairy"] { --type-color: #ef70ef; }

@@ -13,11 +13,21 @@ export function formatTime(ms) {
 }
 
 /**
- * Build the results score line.
- * @param {{correct: number, total: number, timeMs: number}} entry Saved entry.
- * @param {number} rank 1-based placement.
- * @returns {string} E.g. "Your score: 70/151 · 12:34 · #4".
+ * Share correct of the whole generation, as shown on the leaderboard.
+ * @param {{correct: number, total: number}} entry Saved entry.
+ * @returns {string} E.g. "46%".
  */
-export function scoreLine({ correct, total, timeMs }, rank) {
-  return `Your score: ${correct}/${total} · ${formatTime(timeMs)} · #${rank}`;
+export function percentCorrect({ correct, total }) {
+  return `${Math.round((100 * correct) / (total || 1))}%`;
+}
+
+/**
+ * Build the results score line.
+ * @param {{correct: number, total: number, diff?: number, target?: string, timeMs: number}} entry Saved entry.
+ * @param {number} rank 1-based placement.
+ * @returns {string} E.g. "Your score: 70/151 (46%) · 12:34 · #4", or "Your score: 123 off · …" for number games.
+ */
+export function scoreLine({ correct, total, diff, target, timeMs }, rank) {
+  const score = target === "number" ? `${diff} off` : `${correct}/${total} (${percentCorrect({ correct, total })})`;
+  return `Your score: ${score} · ${formatTime(timeMs)} · #${rank}`;
 }

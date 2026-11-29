@@ -14,7 +14,7 @@ test("createEntry has the stored shape", () => {
     name: "Ash",
     difficulty: "hard",
     format: "mc",
-    stats: { correct: 70, answered: 100, total: 151 },
+    stats: { correct: 70, answered: 100, total: 151, diff: 321 },
     timeMs: 754000.4,
     id: "x",
     date: new Date("2026-11-28T12:00:00.000Z"),
@@ -24,11 +24,14 @@ test("createEntry has the stored shape", () => {
     name: "Ash",
     difficulty: "hard",
     format: "mc",
+    target: "name",
+    gens: [1],
     correct: 70,
     answered: 100,
     total: 151,
+    diff: 321,
     timeMs: 754000,
     date: "2026-11-28T12:00:00.000Z",
   });
-  assert.match(createEntry({ name: "a", difficulty: "easy", format: "ft", stats: { correct: 0, answered: 0, total: 1 }, timeMs: 0 }).id, /^[0-9a-f-]{36}$/);
+  assert.match(createEntry({ name: "a", difficulty: "easy", format: "ft", stats: { correct: 0, answered: 0, total: 1, diff: 0 }, timeMs: 0 }).id, /^[0-9a-f-]{36}$/);
 });

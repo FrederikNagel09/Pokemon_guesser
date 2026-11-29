@@ -28,3 +28,25 @@ test("leaderboardView shows highlight outside top", () => {
   assert.equal(outside.extra.rank, 13);
   assert.equal(leaderboardView(ranked, null).extra, null);
 });
+
+test("number leaderboard: separate from names, answered desc then diff asc", () => {
+  const n = (id, answered, diff, timeMs = 1) => ({ ...e(id, 0, timeMs), target: "number", answered, diff });
+  const entries = [n("a", 151, 900), n("b", 151, 400), n("quit", 3, 1), n("c", 151, 400, 0), e("name", 99, 1)];
+  const ranked = rankEntries(entries, "easy", "number");
+  assert.deepEqual(ranked.map((r) => r.id), ["c", "b", "a", "quit"]);
+  assert.deepEqual(rankEntries(entries, "easy").map((r) => r.id), ["name"]);
+});
+
+test("name leaderboard compares share of the whole generation across gens", () => {
+  const g = (id, correct, total, gens) => ({ ...e(id, correct, 1), total, gens });
+  // 60/96 (62.5%) beats 90/151 (59.6%) although fewer correct
+  const ranked = rankEntries([g("gen1", 90, 151, [1]), g("gen8", 60, 96, [8]), g("gen2", 100, 100, [2])], "easy");
+  assert.deepEqual(ranked.map((r) => r.id), ["gen2", "gen8", "gen1"]);
+});
+
+test("number leaderboard compares share answered, then mean distance", () => {
+  const n = (id, answered, total, diff) => ({ ...e(id, 0, 1), target: "number", answered, total, diff });
+  // Full runs: mean diff 2 (gen 8) beats mean diff ~2.6 (gen 1); a quit run is last
+  const ranked = rankEntries([n("gen1", 151, 151, 400), n("gen8", 96, 96, 192), n("quit", 50, 100, 0)], "easy", "number");
+  assert.deepEqual(ranked.map((r) => r.id), ["gen8", "gen1", "quit"]);
+});

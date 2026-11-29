@@ -19,10 +19,10 @@ function newId() {
 
 /**
  * Build a leaderboard entry from a finished or aborted game.
- * @param {{name: string, difficulty: string, format: string, stats: {correct: number, answered: number, total: number}, timeMs: number, id?: string, date?: Date}} options Game result.
- * @returns {{id: string, name: string, difficulty: string, format: string, correct: number, answered: number, total: number, timeMs: number, date: string}} Entry in the stored shape.
+ * @param {{name: string, difficulty: string, format: string, target?: string, gens?: number[], stats: {correct: number, answered: number, total: number, diff: number}, timeMs: number, id?: string, date?: Date}} options Game result.
+ * @returns {{id: string, name: string, difficulty: string, format: string, target: string, gens: number[], correct: number, answered: number, total: number, diff: number, timeMs: number, date: string}} Entry in the stored shape.
  */
-export function createEntry({ name, difficulty, format, stats, timeMs, id = newId(), date = new Date() }) {
-  const { correct, answered, total } = stats;
-  return { id, name, difficulty, format, correct, answered, total, timeMs: Math.round(timeMs), date: date.toISOString() };
+export function createEntry({ name, difficulty, format, target = "name", gens = [1], stats, timeMs, id = newId(), date = new Date() }) {
+  const { correct, answered, total, diff } = stats;
+  return { id, name, difficulty, format, target, gens, correct, answered, total, diff, timeMs: Math.round(timeMs), date: date.toISOString() };
 }

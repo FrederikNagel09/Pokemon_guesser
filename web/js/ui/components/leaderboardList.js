@@ -1,11 +1,12 @@
 import { FORMATS, LEADERBOARD_LIMIT } from "../../config.js";
-import { formatTime } from "../../core/format.js";
+import { formatTime, percentCorrect } from "../../core/format.js";
+import { entryGens } from "../../core/generations.js";
 import { leaderboardView } from "../../core/ranking.js";
 import { el } from "../dom.js";
 
 /**
  * Build one leaderboard row (names are user input, so text nodes only).
- * @param {{rank: number, name: string, correct: number, total: number, timeMs: number, format: string, id: string}} entry Ranked entry.
+ * @param {{rank: number, name: string, correct: number, total: number, diff?: number, target?: string, gens?: number[], timeMs: number, format: string, id: string}} entry Ranked entry.
  * @param {string|null} highlightId Id of the row to mark as the player's own.
  * @returns {HTMLElement} The row.
  */
@@ -17,9 +18,10 @@ function row(entry, highlightId) {
       el("span", { class: `leaderboard-row__rank${entry.rank <= 3 ? ` leaderboard-row__rank--${entry.rank}` : ""}`, text: `#${entry.rank}` }),
       el("span", { class: "leaderboard-row__name", text: entry.name }),
     ]),
-    el("span", { class: "leaderboard-row__score", text: `${entry.correct}/${entry.total}` }),
+    el("span", { class: "leaderboard-row__score", text: entry.target === "number" ? `${entry.diff} off` : percentCorrect(entry) }),
     el("span", { class: "leaderboard-row__end" }, [
       el("span", { text: formatTime(entry.timeMs) }),
+      el("span", { class: "leaderboard-row__tag", text: `G${entryGens(entry).join("+")}` }),
       el("span", { class: "leaderboard-row__tag", text: tag }),
     ]),
   ]);

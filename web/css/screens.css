@@ -4,19 +4,22 @@
   grid-template-rows: 10fr 50fr 40fr;
 }
 
-/* Start screen: red header, dark body, button pinned at the bottom */
+/* Start screen: red header, dark body with the start button on top; scrolls vertically */
 [data-screen="start"]:not([hidden]) {
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .start-header {
+  flex-shrink: 0;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-3);
   background: var(--color-brand);
 }
 
@@ -33,17 +36,16 @@
   font-size: 1.5rem;
   line-height: 1.15;
   text-align: center;
-  -webkit-text-stroke: 1px #000; /* thin black outline */
+  -webkit-text-stroke: 5px #000; /* thick black outline */
   paint-order: stroke fill;
 }
 
 .start-body {
-  flex: 1;
-  min-height: 0;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-5);
 }
 
 .start-group {
@@ -69,6 +71,16 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
+.start-cards--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Labels carry "\n" so each word sits on its own line */
+.start-cards .choice-card > span:not(.choice-card__emoji) {
+  white-space: pre-line;
+  text-align: center;
+}
+
 .start-cards--2 {
   grid-template-columns: repeat(2, 1fr);
 }
@@ -78,7 +90,7 @@
 }
 
 .start-go {
-  margin-top: auto;
+  flex-shrink: 0;
   align-self: center;
   min-width: 200px;
 }
@@ -87,18 +99,23 @@
 .game-image {
   min-height: 0;
   display: grid;
-  place-items: center;
-  padding: var(--space-2);
+  place-items: start center; /* top-aligned so the image sits higher */
+  padding: 0 var(--space-2) var(--space-2);
 }
 
 .game-answers {
   min-height: 0;
-  padding: var(--space-2) var(--space-4) var(--space-4);
+  padding: var(--space-4) var(--space-4) 0; /* gap above keeps squares off the image; bottom row touches the screen bottom */
 }
 
 /* Free text: answers take their natural height so the image row shrinks when the keyboard opens */
 [data-screen="game"][data-format="ft"]:not([hidden]) {
   grid-template-rows: minmax(48px, auto) minmax(0, 1fr) auto;
+}
+
+/* With the keyboard open the input sits at the bottom of the row, directly above the keyboard */
+[data-format="ft"] .search:focus-within {
+  flex-direction: column-reverse;
 }
 
 /* Results and leaderboard: header, optional summary, panel that fills the rest (rows shrink, no scroll) */
@@ -160,4 +177,457 @@
 .results-score {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
+}
+
+/* Generation picker: 3x3 independent toggles, each split into three starter images */
+.gen-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.gen-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 52px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.gen-card input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gen-card__img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gen-card__label {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  transform: translateX(-50%);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+}
+
+/* Chosen: the edge lights up */
+.gen-card:has(input:checked) {
+  border-color: #ffd700;
+  box-shadow: 0 0 8px 1px rgb(255 215 0 / 0.7);
+  opacity: 1;
+}
+
+.gen-card:has(input:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.start-go:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.start-header__action--left {
+  left: var(--space-2);
+  right: auto;
+}
+
+/* Pokédex: search on top, generation sidebar left, scrollable sprite grid right */
+[data-screen="pokedex"]:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.dex-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+}
+
+.dex-search {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+
+.dex-gens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2) var(--space-2);
+  overflow-y: auto;
+}
+
+.dex-gens__label {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dex-gen {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dex-gen[aria-current="true"] {
+  border-color: #ffd700;
+  background: var(--color-surface-2);
+}
+
+.dex-main {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* position: relative makes cell offsetTop relative to the grid (used for gen jumps) */
+.dex-grid {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-4) 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  align-content: start;
+  gap: var(--space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dex-cell__btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) var(--space-1) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.dex-cell__img {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.dex-cell__num {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dex-cell__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dex-empty {
+  margin: var(--space-5) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Pokémon detail: back button left, "#id Name" centred; the page scrolls */
+[data-screen="pokemon"]:not([hidden]) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mon-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+}
+
+.mon-header > button {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.mon-header .page-title {
+  grid-row: 1;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.mon-header__num {
+  color: var(--color-text-muted);
+}
+
+.mon-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 var(--space-4) var(--space-6);
+}
+
+.mon-sprite {
+  align-self: center;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.mon-muted {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.mon-status {
+  text-align: center;
+}
+
+.mon-info {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mon-info th,
+.mon-info td {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mon-info th {
+  width: 40%;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.mon-abilities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tappable ability name: blue like a link, opens the ability card */
+.mon-ability {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mon-ability__hidden {
+  color: var(--color-text-muted);
+}
+
+.mon-types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.mon-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mon-section h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Base stats: label | value | bar */
+.stat-row {
+  display: grid;
+  grid-template-columns: 64px 36px 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-row__label {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.stat-row__value {
+  text-align: right;
+  font-weight: 600;
+}
+
+.stat-row__track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.stat-row__bar {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--color-success);
+}
+
+.stat-row--total {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.stat-row--total .stat-row__label {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Evolutions: stages left to right, branches stacked */
+.evo-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+
+.evo-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.evo-arrow {
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+}
+
+.evo-mon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.evo-mon--current {
+  border-color: #ffd700;
+  cursor: default;
+}
+
+.evo-mon__img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+.evo-mon__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.evo-mon__level {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+/* Level-up moves: one toggle per generation */
+.moves-tabs {
+  flex-wrap: wrap;
+}
+
+.moves-tab {
+  flex: 1 0 36px;
+  font-weight: 700;
+}
+
+.moves-tab[aria-pressed="true"] {
+  border-color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+.moves-game {
+  font-size: 0.875rem;
+}
+
+.moves {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.moves th,
+.moves td {
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.moves th {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.moves-level {
+  width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Power and accuracy: right-aligned numbers */
+.moves .moves-num {
+  width: 44px;
+  padding-right: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.moves .type-badge {
+  font-size: 0.75rem;
 }

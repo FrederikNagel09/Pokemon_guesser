@@ -1,23 +1,51 @@
 /**
- * Leaderboard order: correct desc, time asc, date asc.
- * @param {{correct: number, timeMs: number, date: string}} a First entry.
- * @param {{correct: number, timeMs: number, date: string}} b Second entry.
- * @returns {number} Negative if a ranks first.
+ * Share of the generation an entry covered, so runs of different generation sizes compare fairly.
+ * @param {number} count Correct or answered count.
+ * @param {{total?: number}} entry Entry with the generation size as `total`.
+ * @returns {number} Fraction in 0..1 (count itself when total is missing).
  */
-export function compareEntries(a, b) {
-  return b.correct - a.correct || a.timeMs - b.timeMs || Date.parse(a.date) - Date.parse(b.date);
+function share(count, { total }) {
+  return total ? count / total : count;
 }
 
 /**
- * Sort a difficulty's entries and assign unique ranks.
- * @param {Array<object>} entries All leaderboard entries.
+ * Name leaderboard order: share correct of the whole generation desc, time asc, date asc.
+ * @param {{correct: number, total?: number, timeMs: number, date: string}} a First entry.
+ * @param {{correct: number, total?: number, timeMs: number, date: string}} b Second entry.
+ * @returns {number} Negative if a ranks first.
+ */
+export function compareEntries(a, b) {
+  return share(b.correct, b) - share(a.correct, a) || a.timeMs - b.timeMs || Date.parse(a.date) - Date.parse(b.date);
+}
+
+/**
+ * Number leaderboard order: share answered desc (quit games can't win), mean diff per answer asc, time asc, date asc.
+ * @param {{answered: number, total?: number, diff: number, timeMs: number, date: string}} a First entry.
+ * @param {{answered: number, total?: number, diff: number, timeMs: number, date: string}} b Second entry.
+ * @returns {number} Negative if a ranks first.
+ */
+export function compareNumberEntries(a, b) {
+  const meanDiff = (e) => e.diff / (e.answered || 1);
+  return (
+    share(b.answered, b) - share(a.answered, a) ||
+    meanDiff(a) - meanDiff(b) ||
+    a.timeMs - b.timeMs ||
+    Date.parse(a.date) - Date.parse(b.date)
+  );
+}
+
+/**
+ * Sort a difficulty's entries for one guess target and assign unique ranks.
+ * @param {Array<object>} entries All leaderboard entries (no `target` means "name").
  * @param {string} difficultyId Difficulty to include.
+ * @param {string} [target="name"] "name" or "number".
  * @returns {Array<object>} Sorted copies with a 1-based `rank`.
  */
-export function rankEntries(entries, difficultyId) {
+export function rankEntries(entries, difficultyId, target = "name") {
+  const compare = target === "number" ? compareNumberEntries : compareEntries;
   return entries
-    .filter((e) => e.difficulty === difficultyId)
-    .sort(compareEntries)
+    .filter((e) => e.difficulty === difficultyId && (e.target ?? "name") === target)
+    .sort(compare)
     .map((e, i) => ({ ...e, rank: i + 1 }));
 }
 

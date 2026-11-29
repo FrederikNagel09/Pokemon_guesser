@@ -1,4 +1,4 @@
-import { buildChoices } from "./choices.js";
+import { buildChoices, buildRandomChoices } from "./choices.js";
 import { visibleTiles } from "./masks.js";
 import { shuffle } from "./random.js";
 
@@ -6,16 +6,18 @@ import { shuffle } from "./random.js";
 export class GameSession {
   /**
    * @param {Array<{slug: string}>} pokemon All Pokémon to play.
-   * @param {{difficulty: string, format: string, rng: () => number}} options Game settings.
+   * @param {{difficulty: string, format: string, rng: () => number, target?: string, count?: number}} options Game settings; `target` is "name" (default) or "number", `count` caps the number of rounds.
    */
-  constructor(pokemon, { difficulty, format, rng }) {
+  constructor(pokemon, { difficulty, format, rng, target = "name", count = pokemon.length }) {
     this.pokemon = pokemon;
     this.difficulty = difficulty;
     this.format = format;
+    this.target = target;
     this.rng = rng;
-    this.order = shuffle(pokemon, rng);
+    this.order = shuffle(pokemon, rng).slice(0, count);
     this.index = 0;
     this.correct = 0;
+    this.diff = 0;
     this.answeredCount = 0;
     this.answered = false;
     this.current = this.#buildRound();
@@ -31,8 +33,18 @@ export class GameSession {
     return {
       pokemon: target,
       mask: visibleTiles(this.difficulty, this.rng),
-      choices: this.format === "mc" ? buildChoices(target, this.pokemon, this.rng) : null,
+      choices: this.format === "mc" ? this.#choicesFor(target) : null,
     };
+  }
+
+  /**
+   * MC options: random numbers when guessing numbers (neighbours would give it away), neighbours for names.
+   * @param {object} target The round's Pokémon.
+   * @returns {Array<object>} Four shuffled options including `target`.
+   */
+  #choicesFor(target) {
+    const build = this.target === "number" ? buildRandomChoices : buildChoices;
+    return build(target, this.pokemon, this.rng);
   }
 
   /** @returns {{pokemon: object, mask: Set<number>, choices: Array<object>|null}|null} Current round, null when finished. */
@@ -43,7 +55,7 @@ export class GameSession {
   /**
    * Submit an answer for the current round.
    * @param {string} slug Slug of the guessed Pokémon.
-   * @returns {{correct: boolean, answer: object}} Result and the guessed Pokémon.
+   * @returns {{correct: boolean, answer: object, diff: number}} Result, the guessed Pokémon and its distance in Pokédex numbers.
    */
   answer(slug) {
     if (!this.current) throw new Error("Game is finished");
@@ -54,7 +66,9 @@ export class GameSession {
     this.answeredCount++;
     const correct = slug === this.current.pokemon.slug;
     if (correct) this.correct++;
-    return { correct, answer };
+    const diff = Math.abs(answer.id - this.current.pokemon.id);
+    this.diff += diff;
+    return { correct, answer, diff };
   }
 
   /**
@@ -75,9 +89,9 @@ export class GameSession {
     return this.order[this.index + 1] ?? null;
   }
 
-  /** @returns {{correct: number, answered: number, total: number}} Current counts. */
+  /** @returns {{correct: number, answered: number, total: number, diff: number}} Current counts and summed number distance. */
   get stats() {
-    return { correct: this.correct, answered: this.answeredCount, total: this.order.length };
+    return { correct: this.correct, answered: this.answeredCount, total: this.order.length, diff: this.diff };
   }
 
   /** @returns {boolean} True once the last round has been advanced past. */

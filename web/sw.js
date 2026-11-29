@@ -1,10 +1,18 @@
 // Bump CACHE on every deploy so clients drop the old shell.
-const CACHE = "pgg-v1";
+const CACHE = "pgg-v9";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./data/gen1.json",
+  "./data/gen2.json",
+  "./data/gen3.json",
+  "./data/gen4.json",
+  "./data/gen5.json",
+  "./data/gen6.json",
+  "./data/gen7.json",
+  "./data/gen8.json",
+  "./data/gen9.json",
   "./assets/icons/icon-180.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -14,30 +22,38 @@ const SHELL = [
     "./css/tokens.css",
     "./js/config.js",
     "./js/core/choices.js",
+    "./js/core/dex.js",
     "./js/core/entry.js",
     "./js/core/format.js",
+    "./js/core/generations.js",
     "./js/core/masks.js",
     "./js/core/random.js",
     "./js/core/ranking.js",
     "./js/core/search.js",
     "./js/core/session.js",
+    "./js/core/types.js",
     "./js/main.js",
     "./js/services/data.js",
     "./js/services/storage.js",
     "./js/services/timer.js",
+    "./js/ui/components/abilityCard.js",
     "./js/ui/components/answerChoices.js",
+    "./js/ui/components/answerNumber.js",
     "./js/ui/components/answerSearch.js",
     "./js/ui/components/difficultyTabs.js",
     "./js/ui/components/iconButton.js",
     "./js/ui/components/leaderboardList.js",
     "./js/ui/components/nameDialog.js",
     "./js/ui/components/pokeball.js",
+    "./js/ui/components/targetTabs.js",
     "./js/ui/components/tileImage.js",
     "./js/ui/components/topbar.js",
     "./js/ui/dom.js",
     "./js/ui/router.js",
     "./js/ui/screens/game.js",
     "./js/ui/screens/leaderboard.js",
+    "./js/ui/screens/pokedex.js",
+    "./js/ui/screens/pokemon.js",
     "./js/ui/screens/results.js",
     "./js/ui/screens/start.js",
     "./js/ui/viewport.js",
@@ -58,7 +74,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Cache-first for everything same-origin; pokémon images fill the cache at runtime.
+// Cache-first for everything same-origin; pokémon images, sprites and dex{n}.json fill the cache at runtime.
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;

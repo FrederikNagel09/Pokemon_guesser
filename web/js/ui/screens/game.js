@@ -1,9 +1,11 @@
-import { FEEDBACK_MS } from "../../config.js";
+import { DEFAULT_GENS, FEEDBACK_MS, QUICK_ROUND } from "../../config.js";
 import { createEntry } from "../../core/entry.js";
+import { poolFor } from "../../core/generations.js";
 import { createRng } from "../../core/random.js";
 import { GameSession } from "../../core/session.js";
 import { createTimer } from "../../services/timer.js";
 import { createAnswerChoices } from "../components/answerChoices.js";
+import { createAnswerNumber } from "../components/answerNumber.js";
 import { createAnswerSearch } from "../components/answerSearch.js";
 import { createTileImage } from "../components/tileImage.js";
 import { showNameDialog } from "../components/nameDialog.js";
@@ -14,22 +16,37 @@ let cleanup = () => {};
 
 export default {
   /**
-   * Run a game: one round per Pokémon, same flow for both answer formats.
+   * Run a game: one round per Pokémon, same flow for all answer formats.
+   * Quick Round is free text on a random subset against a countdown and is never saved.
+   * Only single-generation runs are saved; multi-generation runs end on an unranked result.
    * @param {HTMLElement} section Section to render into.
-   * @param {{difficulty: string, format: string}} params Game settings.
-   * @param {{pokemon: Array<object>, router: {show: Function}}} ctx Shared context.
+   * @param {{difficulty: string, format: string, target?: string, gens?: number[]}} params Game settings; `target` is "name" (default) or "number", `gens` the chosen generations.
+   * @param {{pokedex: Record<number, Array<object>>, router: {show: Function}}} ctx Shared context.
    * @returns {void}
    */
-  mount(section, { difficulty, format }, ctx) {
-    const session = new GameSession(ctx.pokemon, { difficulty, format, rng: createRng() });
+  mount(section, { difficulty, format, target = "name", gens = DEFAULT_GENS }, ctx) {
+    const quick = format === "quick";
+    const ranked = !quick && gens.length === 1;
+    const pokemon = poolFor(ctx.pokedex, gens);
+    const session = new GameSession(pokemon, { difficulty, format, target, rng: createRng(), count: quick ? QUICK_ROUND.count : undefined });
     const timer = createTimer();
     const tile = createTileImage();
-    const topbar = createTopbar({ timer, total: session.stats.total, onQuit: () => quit() });
-    const factory = format === "mc" ? createAnswerChoices : createAnswerSearch;
-    const answers = factory({ pokemon: ctx.pokemon, onAnswer: (slug) => onAnswer(slug) });
+    const topbar = createTopbar({ timer, total: session.stats.total, limitMs: quick ? QUICK_ROUND.limitMs : undefined, onQuit: () => quit() });
+    const factory = format === "mc" ? createAnswerChoices : target === "number" ? createAnswerNumber : createAnswerSearch;
+    const answers = factory({ pokemon, target, onAnswer: (slug) => onAnswer(slug) });
     let feedbackTimeout = null;
     let feedbackDueAt = 0;
     let dialogOpen = false;
+    let ended = false;
+    let limitInterval = null;
+
+    /**
+     * Text identifying a Pokémon for the current guess target.
+     * @param {{id: number, name: string}} p Pokémon.
+     * @param {boolean} asAnswer True for the thing being guessed, false for the clue.
+     * @returns {string} "#id" or the name.
+     */
+    const textFor = (p, asAnswer) => ((target === "number") === asAnswer ? `#${p.id}` : p.name);
 
     /**
      * Save the game as a leaderboard entry and remember the name.
@@ -37,7 +54,7 @@ export default {
      * @returns {object} The saved entry.
      */
     const save = (name) => {
-      const entry = createEntry({ name, difficulty, format, stats: session.stats, timeMs: timer.elapsedMs() });
+      const entry = createEntry({ name, difficulty, format, target, gens, stats: session.stats, timeMs: timer.elapsedMs() });
       ctx.storage.addScore(entry);
       ctx.storage.setLastName(name);
       return entry;
@@ -60,7 +77,7 @@ export default {
       const pendingMs = feedbackTimeout === null ? null : Math.max(0, feedbackDueAt - Date.now());
       clearTimeout(feedbackTimeout);
       timer.pause();
-      const saving = session.stats.answered > 0;
+      const saving = ranked && session.stats.answered > 0;
       const name = await showNameDialog({
         title: "Quit game?",
         confirmLabel: saving ? "Save & quit" : "Quit",
@@ -69,6 +86,7 @@ export default {
         initialName: ctx.storage.getLastName(),
       });
       dialogOpen = false;
+      if (ended) return;
       if (name === null) {
         timer.resume();
         if (pendingMs !== null) scheduleAdvance(pendingMs);
@@ -78,8 +96,22 @@ export default {
       ctx.router.show("start");
     };
 
+    /**
+     * End an unsaved run (Quick Round or several generations) and show its result.
+     * @param {boolean} passed True if all rounds were answered (before the time ran out).
+     * @returns {void}
+     */
+    const finishUnranked = (passed) => {
+      ended = true;
+      clearTimeout(feedbackTimeout);
+      feedbackTimeout = null;
+      timer.stop();
+      ctx.router.show("results", { unranked: { passed, quick, target, difficulty, gens, stats: session.stats, timeMs: timer.elapsedMs() } });
+    };
+
     /** @returns {Promise<void>} Ask for a name (required), save and show the results. */
     const finish = async () => {
+      if (!ranked) return finishUnranked(true);
       dialogOpen = true;
       const name = await showNameDialog({ title: "Game over", confirmLabel: "Save", initialName: ctx.storage.getLastName() });
       const entry = save(name);
@@ -90,6 +122,7 @@ export default {
     const showRound = () => {
       const round = session.round;
       tile.render(round.pokemon, round.mask);
+      tile.setHint(textFor(round.pokemon, false));
       tile.preload(session.upcoming);
       answers.reset(round);
     };
@@ -108,21 +141,27 @@ export default {
      * @returns {void}
      */
     const onAnswer = (slug) => {
-      if (feedbackTimeout !== null) return;
-      const target = session.round.pokemon;
+      if (feedbackTimeout !== null || ended) return;
+      const actual = session.round.pokemon;
       const { correct, answer } = session.answer(slug);
       topbar.update(session.stats);
       tile.reveal();
-      answers.showFeedback({ correct, answer, target });
+      if (!correct) tile.showAnswer(textFor(actual, true));
+      answers.showFeedback({ correct, answer, target: actual });
       scheduleAdvance(FEEDBACK_MS[correct ? "correct" : "wrong"]);
     };
 
-    section.dataset.format = format;
+    section.dataset.format = format === "mc" ? "mc" : "ft"; // layout: Quick Round shares the free-text layout
     section.append(topbar.el, el("div", { class: "game-image" }, [tile.el]), el("div", { class: "game-answers" }, [answers.el]));
     showRound();
     timer.start();
+    if (quick) {
+      // The timer is paused while the quit dialog is open, so it cannot expire behind it
+      limitInterval = setInterval(() => !ended && timer.elapsedMs() >= QUICK_ROUND.limitMs && finishUnranked(false), 250);
+    }
 
     cleanup = () => {
+      clearInterval(limitInterval);
       clearTimeout(feedbackTimeout);
       topbar.destroy();
       timer.stop();

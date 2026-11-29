@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from pokedata.build import API, artwork_url, build_generation, english_name, species_ids, write_generation_json
+from pokedata.build import API, artwork_url, build_generation, english_name, species_ids, sprite_url, write_generation_json
 
 SPECIES = {
     3: ("venusaur", "Venusaur"),
@@ -28,7 +28,8 @@ def fake_fetch(url: str) -> dict[str, Any]:
     slug, name = SPECIES[pid]
     if "/pokemon-species/" in url:
         return {"name": slug, "names": [{"language": {"name": "ja"}, "name": "x"}, {"language": {"name": "en"}, "name": name}]}
-    return {"name": slug, "sprites": {"other": {"official-artwork": {"front_default": f"https://img/{pid}.png"}}}}
+    sprite = None if pid == 29 else f"https://sprite/{pid}.png"  # 29 has no sprite: falls back to artwork
+    return {"name": slug, "sprites": {"front_default": sprite, "other": {"official-artwork": {"front_default": f"https://img/{pid}.png"}}}}
 
 
 def test_species_ids_sorted() -> None:
@@ -58,9 +59,25 @@ def test_build_and_write(tmp_path: Path) -> None:
     downloads: list[tuple[str, Path]] = []
     entries = build_generation(1, fake_fetch, lambda url, dest: downloads.append((url, dest)), tmp_path)
     assert [e["id"] for e in entries] == [1, 3, 29]
-    assert entries[2] == {"id": 29, "slug": "nidoran-f", "name": "Nidoran♀", "image": "assets/pokemon/29.png"}
-    assert downloads[0] == ("https://img/1.png", tmp_path / "assets/pokemon/1.png")
+    assert entries[2] == {
+        "id": 29,
+        "slug": "nidoran-f",
+        "name": "Nidoran♀",
+        "image": "assets/pokemon/29.png",
+        "sprite": "assets/pokemon/29.png",
+    }
+    assert entries[0]["sprite"] == "assets/sprites/1.png"
+    assert downloads[:2] == [
+        ("https://img/1.png", tmp_path / "assets/pokemon/1.png"),
+        ("https://sprite/1.png", tmp_path / "assets/sprites/1.png"),
+    ]
+    assert len(downloads) == 5
     path = write_generation_json(1, entries, tmp_path)
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["generation"] == 1
     assert data["pokemon"][2]["name"] == "Nidoran♀"
+
+
+def test_sprite_url_missing_is_none() -> None:
+    """A Pokémon without a front sprite gives None."""
+    assert sprite_url({"sprites": {"front_default": None}}) is None

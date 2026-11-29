@@ -22,7 +22,9 @@ test("151 rounds, each Pokémon exactly once, stats and finish", () => {
   } while (s.next());
   assert.equal(rounds, 151);
   assert.equal(seen.size, 151);
-  assert.deepEqual(s.stats, { correct: 51, answered: 151, total: 151 });
+  const { diff, ...counts } = s.stats;
+  assert.deepEqual(counts, { correct: 51, answered: 151, total: 151 });
+  assert.ok(diff >= 100 && diff <= 200, "wrong MC guesses are 1-2 numbers away"); // 100 wrong rounds x 1-2
   assert.ok(s.isFinished);
   assert.equal(s.round, null);
 });
@@ -52,4 +54,29 @@ test("upcoming is the next round's Pokémon, null on the last round", () => {
     s.next();
   }
   assert.equal(s.upcoming, null);
+});
+
+test("count caps the rounds; diff sums the distance in numbers", () => {
+  const s = new GameSession(all, { difficulty: "easy", format: "quick", rng: createRng(2), count: 5 });
+  assert.equal(s.stats.total, 5);
+  assert.equal(s.round.choices, null);
+  let expected = 0;
+  do {
+    const target = s.round.pokemon;
+    const guess = all.find((p) => p.id === (target.id === 151 ? 150 : target.id + 1));
+    expected += 1;
+    assert.equal(s.answer(guess.slug).diff, 1);
+  } while (s.next());
+  assert.equal(s.stats.diff, expected);
+  assert.equal(s.stats.correct, 0);
+});
+
+test("number target uses random MC choices, name target uses neighbours", () => {
+  const far = (target) => {
+    const s = new GameSession(all, { difficulty: "easy", format: "mc", target, rng: createRng(4) });
+    const { pokemon, choices } = s.round;
+    return choices.some((c) => Math.abs(c.id - pokemon.id) > 3);
+  };
+  assert.equal(far("name"), false);
+  assert.equal(far("number"), true);
 });

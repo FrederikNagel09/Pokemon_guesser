@@ -2,7 +2,7 @@ import { moveIndex, searchNames } from "../../core/search.js";
 import { el } from "../dom.js";
 
 /**
- * Build the free-text search box with a suggestion list.
+ * Build the free-text name search box with a suggestion list.
  * @param {{pokemon: Array<{slug: string, name: string}>, onAnswer: (slug: string) => void}} options All Pokémon and the answer handler.
  * @returns {{el: HTMLElement, reset: Function, showFeedback: Function}} Answer component (shared contract with answerChoices).
  */
@@ -11,6 +11,7 @@ export function createAnswerSearch({ pokemon, onAnswer }) {
     class: "search__input",
     type: "text",
     placeholder: "Search Pokémon…",
+    inputmode: "text",
     autocomplete: "off",
     autocorrect: "off",
     autocapitalize: "off",
@@ -23,8 +24,7 @@ export function createAnswerSearch({ pokemon, onAnswer }) {
     "aria-controls": "search-list",
   });
   const list = el("ul", { class: "search__list", id: "search-list", role: "listbox" });
-  const note = el("div", { class: "search__note" });
-  const root = el("div", { class: "search" }, [input, list, note]);
+  const root = el("div", { class: "search" }, [input, list]);
   let suggestions = [];
   let active = -1;
   let locked = false;
@@ -98,18 +98,16 @@ export function createAnswerSearch({ pokemon, onAnswer }) {
       input.value = "";
       input.readOnly = false;
       input.classList.remove("search__input--correct", "search__input--wrong");
-      note.replaceChildren();
       render();
       input.focus();
     },
     /**
-     * Colour the input and, when wrong, show the right name.
-     * @param {{correct: boolean, target: {name: string}}} result Outcome of the round.
+     * Colour the input (the right answer is shown on the image).
+     * @param {{correct: boolean}} result Outcome of the round.
      * @returns {void}
      */
-    showFeedback({ correct, target }) {
+    showFeedback({ correct }) {
       input.classList.add(correct ? "search__input--correct" : "search__input--wrong");
-      if (!correct) note.replaceChildren("It was ", el("strong", { text: target.name }));
     },
   };
 }

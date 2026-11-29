@@ -3,25 +3,30 @@ from functools import partial
 from pathlib import Path
 
 from pokedata.build import build_generation, write_generation_json
+from pokedata.dex import build_dex, write_dex_json
 from pokedata.pokeapi import download_file, fetch_json
 
 ROOT = Path(__file__).resolve().parent.parent
+ALL_GENS = list(range(1, 10))
 
 
 def main() -> None:
-    """Fetch a generation from PokéAPI and write the web app data files.
+    """Fetch generations from PokéAPI and write the game and Pokédex data files.
 
     Returns:
         None.
     """
     parser = argparse.ArgumentParser(description="Fetch Pokémon data from PokéAPI.")
-    parser.add_argument("--gen", type=int, default=1, help="Generation number (default 1)")
+    parser.add_argument("--gen", type=int, nargs="+", default=ALL_GENS, help="Generation numbers (default 1-9)")
     args = parser.parse_args()
     web_dir = ROOT / "web"
     fetch = partial(fetch_json, cache_dir=ROOT / "data" / "cache")
-    entries = build_generation(args.gen, fetch, download_file, web_dir)
-    path = write_generation_json(args.gen, entries, web_dir)
-    print(f"Wrote {len(entries)} entries to {path}")
+    for gen in args.gen:
+        entries = build_generation(gen, fetch, download_file, web_dir)
+        path = write_generation_json(gen, entries, web_dir)
+        print(f"Wrote {len(entries)} entries to {path}")
+        dex = build_dex(gen, fetch)
+        print(f"Wrote {len(dex)} entries to {write_dex_json(gen, dex, web_dir)}")
 
 
 if __name__ == "__main__":

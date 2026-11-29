@@ -1,0 +1,705 @@
+{
+  "generation": 2,
+  "pokemon": [
+    {
+      "id": 152,
+      "slug": "chikorita",
+      "name": "Chikorita",
+      "image": "assets/pokemon/152.png",
+      "sprite": "assets/sprites/152.png"
+    },
+    {
+      "id": 153,
+      "slug": "bayleef",
+      "name": "Bayleef",
+      "image": "assets/pokemon/153.png",
+      "sprite": "assets/sprites/153.png"
+    },
+    {
+      "id": 154,
+      "slug": "meganium",
+      "name": "Meganium",
+      "image": "assets/pokemon/154.png",
+      "sprite": "assets/sprites/154.png"
+    },
+    {
+      "id": 155,
+      "slug": "cyndaquil",
+      "name": "Cyndaquil",
+      "image": "assets/pokemon/155.png",
+      "sprite": "assets/sprites/155.png"
+    },
+    {
+      "id": 156,
+      "slug": "quilava",
+      "name": "Quilava",
+      "image": "assets/pokemon/156.png",
+      "sprite": "assets/sprites/156.png"
+    },
+    {
+      "id": 157,
+      "slug": "typhlosion",
+      "name": "Typhlosion",
+      "image": "assets/pokemon/157.png",
+      "sprite": "assets/sprites/157.png"
+    },
+    {
+      "id": 158,
+      "slug": "totodile",
+      "name": "Totodile",
+      "image": "assets/pokemon/158.png",
+      "sprite": "assets/sprites/158.png"
+    },
+    {
+      "id": 159,
+      "slug": "croconaw",
+      "name": "Croconaw",
+      "image": "assets/pokemon/159.png",
+      "sprite": "assets/sprites/159.png"
+    },
+    {
+      "id": 160,
+      "slug": "feraligatr",
+      "name": "Feraligatr",
+      "image": "assets/pokemon/160.png",
+      "sprite": "assets/sprites/160.png"
+    },
+    {
+      "id": 161,
+      "slug": "sentret",
+      "name": "Sentret",
+      "image": "assets/pokemon/161.png",
+      "sprite": "assets/sprites/161.png"
+    },
+    {
+      "id": 162,
+      "slug": "furret",
+      "name": "Furret",
+      "image": "assets/pokemon/162.png",
+      "sprite": "assets/sprites/162.png"
+    },
+    {
+      "id": 163,
+      "slug": "hoothoot",
+      "name": "Hoothoot",
+      "image": "assets/pokemon/163.png",
+      "sprite": "assets/sprites/163.png"
+    },
+    {
+      "id": 164,
+      "slug": "noctowl",
+      "name": "Noctowl",
+      "image": "assets/pokemon/164.png",
+      "sprite": "assets/sprites/164.png"
+    },
+    {
+      "id": 165,
+      "slug": "ledyba",
+      "name": "Ledyba",
+      "image": "assets/pokemon/165.png",
+      "sprite": "assets/sprites/165.png"
+    },
+    {
+      "id": 166,
+      "slug": "ledian",
+      "name": "Ledian",
+      "image": "assets/pokemon/166.png",
+      "sprite": "assets/sprites/166.png"
+    },
+    {
+      "id": 167,
+      "slug": "spinarak",
+      "name": "Spinarak",
+      "image": "assets/pokemon/167.png",
+      "sprite": "assets/sprites/167.png"
+    },
+    {
+      "id": 168,
+      "slug": "ariados",
+      "name": "Ariados",
+      "image": "assets/pokemon/168.png",
+      "sprite": "assets/sprites/168.png"
+    },
+    {
+      "id": 169,
+      "slug": "crobat",
+      "name": "Crobat",
+      "image": "assets/pokemon/169.png",
+      "sprite": "assets/sprites/169.png"
+    },
+    {
+      "id": 170,
+      "slug": "chinchou",
+      "name": "Chinchou",
+      "image": "assets/pokemon/170.png",
+      "sprite": "assets/sprites/170.png"
+    },
+    {
+      "id": 171,
+      "slug": "lanturn",
+      "name": "Lanturn",
+      "image": "assets/pokemon/171.png",
+      "sprite": "assets/sprites/171.png"
+    },
+    {
+      "id": 172,
+      "slug": "pichu",
+      "name": "Pichu",
+      "image": "assets/pokemon/172.png",
+      "sprite": "assets/sprites/172.png"
+    },
+    {
+      "id": 173,
+      "slug": "cleffa",
+      "name": "Cleffa",
+      "image": "assets/pokemon/173.png",
+      "sprite": "assets/sprites/173.png"
+    },
+    {
+      "id": 174,
+      "slug": "igglybuff",
+      "name": "Igglybuff",
+      "image": "assets/pokemon/174.png",
+      "sprite": "assets/sprites/174.png"
+    },
+    {
+      "id": 175,
+      "slug": "togepi",
+      "name": "Togepi",
+      "image": "assets/pokemon/175.png",
+      "sprite": "assets/sprites/175.png"
+    },
+    {
+      "id": 176,
+      "slug": "togetic",
+      "name": "Togetic",
+      "image": "assets/pokemon/176.png",
+      "sprite": "assets/sprites/176.png"
+    },
+    {
+      "id": 177,
+      "slug": "natu",
+      "name": "Natu",
+      "image": "assets/pokemon/177.png",
+      "sprite": "assets/sprites/177.png"
+    },
+    {
+      "id": 178,
+      "slug": "xatu",
+      "name": "Xatu",
+      "image": "assets/pokemon/178.png",
+      "sprite": "assets/sprites/178.png"
+    },
+    {
+      "id": 179,
+      "slug": "mareep",
+      "name": "Mareep",
+      "image": "assets/pokemon/179.png",
+      "sprite": "assets/sprites/179.png"
+    },
+    {
+      "id": 180,
+      "slug": "flaaffy",
+      "name": "Flaaffy",
+      "image": "assets/pokemon/180.png",
+      "sprite": "assets/sprites/180.png"
+    },
+    {
+      "id": 181,
+      "slug": "ampharos",
+      "name": "Ampharos",
+      "image": "assets/pokemon/181.png",
+      "sprite": "assets/sprites/181.png"
+    },
+    {
+      "id": 182,
+      "slug": "bellossom",
+      "name": "Bellossom",
+      "image": "assets/pokemon/182.png",
+      "sprite": "assets/sprites/182.png"
+    },
+    {
+      "id": 183,
+      "slug": "marill",
+      "name": "Marill",
+      "image": "assets/pokemon/183.png",
+      "sprite": "assets/sprites/183.png"
+    },
+    {
+      "id": 184,
+      "slug": "azumarill",
+      "name": "Azumarill",
+      "image": "assets/pokemon/184.png",
+      "sprite": "assets/sprites/184.png"
+    },
+    {
+      "id": 185,
+      "slug": "sudowoodo",
+      "name": "Sudowoodo",
+      "image": "assets/pokemon/185.png",
+      "sprite": "assets/sprites/185.png"
+    },
+    {
+      "id": 186,
+      "slug": "politoed",
+      "name": "Politoed",
+      "image": "assets/pokemon/186.png",
+      "sprite": "assets/sprites/186.png"
+    },
+    {
+      "id": 187,
+      "slug": "hoppip",
+      "name": "Hoppip",
+      "image": "assets/pokemon/187.png",
+      "sprite": "assets/sprites/187.png"
+    },
+    {
+      "id": 188,
+      "slug": "skiploom",
+      "name": "Skiploom",
+      "image": "assets/pokemon/188.png",
+      "sprite": "assets/sprites/188.png"
+    },
+    {
+      "id": 189,
+      "slug": "jumpluff",
+      "name": "Jumpluff",
+      "image": "assets/pokemon/189.png",
+      "sprite": "assets/sprites/189.png"
+    },
+    {
+      "id": 190,
+      "slug": "aipom",
+      "name": "Aipom",
+      "image": "assets/pokemon/190.png",
+      "sprite": "assets/sprites/190.png"
+    },
+    {
+      "id": 191,
+      "slug": "sunkern",
+      "name": "Sunkern",
+      "image": "assets/pokemon/191.png",
+      "sprite": "assets/sprites/191.png"
+    },
+    {
+      "id": 192,
+      "slug": "sunflora",
+      "name": "Sunflora",
+      "image": "assets/pokemon/192.png",
+      "sprite": "assets/sprites/192.png"
+    },
+    {
+      "id": 193,
+      "slug": "yanma",
+      "name": "Yanma",
+      "image": "assets/pokemon/193.png",
+      "sprite": "assets/sprites/193.png"
+    },
+    {
+      "id": 194,
+      "slug": "wooper",
+      "name": "Wooper",
+      "image": "assets/pokemon/194.png",
+      "sprite": "assets/sprites/194.png"
+    },
+    {
+      "id": 195,
+      "slug": "quagsire",
+      "name": "Quagsire",
+      "image": "assets/pokemon/195.png",
+      "sprite": "assets/sprites/195.png"
+    },
+    {
+      "id": 196,
+      "slug": "espeon",
+      "name": "Espeon",
+      "image": "assets/pokemon/196.png",
+      "sprite": "assets/sprites/196.png"
+    },
+    {
+      "id": 197,
+      "slug": "umbreon",
+      "name": "Umbreon",
+      "image": "assets/pokemon/197.png",
+      "sprite": "assets/sprites/197.png"
+    },
+    {
+      "id": 198,
+      "slug": "murkrow",
+      "name": "Murkrow",
+      "image": "assets/pokemon/198.png",
+      "sprite": "assets/sprites/198.png"
+    },
+    {
+      "id": 199,
+      "slug": "slowking",
+      "name": "Slowking",
+      "image": "assets/pokemon/199.png",
+      "sprite": "assets/sprites/199.png"
+    },
+    {
+      "id": 200,
+      "slug": "misdreavus",
+      "name": "Misdreavus",
+      "image": "assets/pokemon/200.png",
+      "sprite": "assets/sprites/200.png"
+    },
+    {
+      "id": 201,
+      "slug": "unown",
+      "name": "Unown",
+      "image": "assets/pokemon/201.png",
+      "sprite": "assets/sprites/201.png"
+    },
+    {
+      "id": 202,
+      "slug": "wobbuffet",
+      "name": "Wobbuffet",
+      "image": "assets/pokemon/202.png",
+      "sprite": "assets/sprites/202.png"
+    },
+    {
+      "id": 203,
+      "slug": "girafarig",
+      "name": "Girafarig",
+      "image": "assets/pokemon/203.png",
+      "sprite": "assets/sprites/203.png"
+    },
+    {
+      "id": 204,
+      "slug": "pineco",
+      "name": "Pineco",
+      "image": "assets/pokemon/204.png",
+      "sprite": "assets/sprites/204.png"
+    },
+    {
+      "id": 205,
+      "slug": "forretress",
+      "name": "Forretress",
+      "image": "assets/pokemon/205.png",
+      "sprite": "assets/sprites/205.png"
+    },
+    {
+      "id": 206,
+      "slug": "dunsparce",
+      "name": "Dunsparce",
+      "image": "assets/pokemon/206.png",
+      "sprite": "assets/sprites/206.png"
+    },
+    {
+      "id": 207,
+      "slug": "gligar",
+      "name": "Gligar",
+      "image": "assets/pokemon/207.png",
+      "sprite": "assets/sprites/207.png"
+    },
+    {
+      "id": 208,
+      "slug": "steelix",
+      "name": "Steelix",
+      "image": "assets/pokemon/208.png",
+      "sprite": "assets/sprites/208.png"
+    },
+    {
+      "id": 209,
+      "slug": "snubbull",
+      "name": "Snubbull",
+      "image": "assets/pokemon/209.png",
+      "sprite": "assets/sprites/209.png"
+    },
+    {
+      "id": 210,
+      "slug": "granbull",
+      "name": "Granbull",
+      "image": "assets/pokemon/210.png",
+      "sprite": "assets/sprites/210.png"
+    },
+    {
+      "id": 211,
+      "slug": "qwilfish",
+      "name": "Qwilfish",
+      "image": "assets/pokemon/211.png",
+      "sprite": "assets/sprites/211.png"
+    },
+    {
+      "id": 212,
+      "slug": "scizor",
+      "name": "Scizor",
+      "image": "assets/pokemon/212.png",
+      "sprite": "assets/sprites/212.png"
+    },
+    {
+      "id": 213,
+      "slug": "shuckle",
+      "name": "Shuckle",
+      "image": "assets/pokemon/213.png",
+      "sprite": "assets/sprites/213.png"
+    },
+    {
+      "id": 214,
+      "slug": "heracross",
+      "name": "Heracross",
+      "image": "assets/pokemon/214.png",
+      "sprite": "assets/sprites/214.png"
+    },
+    {
+      "id": 215,
+      "slug": "sneasel",
+      "name": "Sneasel",
+      "image": "assets/pokemon/215.png",
+      "sprite": "assets/sprites/215.png"
+    },
+    {
+      "id": 216,
+      "slug": "teddiursa",
+      "name": "Teddiursa",
+      "image": "assets/pokemon/216.png",
+      "sprite": "assets/sprites/216.png"
+    },
+    {
+      "id": 217,
+      "slug": "ursaring",
+      "name": "Ursaring",
+      "image": "assets/pokemon/217.png",
+      "sprite": "assets/sprites/217.png"
+    },
+    {
+      "id": 218,
+      "slug": "slugma",
+      "name": "Slugma",
+      "image": "assets/pokemon/218.png",
+      "sprite": "assets/sprites/218.png"
+    },
+    {
+      "id": 219,
+      "slug": "magcargo",
+      "name": "Magcargo",
+      "image": "assets/pokemon/219.png",
+      "sprite": "assets/sprites/219.png"
+    },
+    {
+      "id": 220,
+      "slug": "swinub",
+      "name": "Swinub",
+      "image": "assets/pokemon/220.png",
+      "sprite": "assets/sprites/220.png"
+    },
+    {
+      "id": 221,
+      "slug": "piloswine",
+      "name": "Piloswine",
+      "image": "assets/pokemon/221.png",
+      "sprite": "assets/sprites/221.png"
+    },
+    {
+      "id": 222,
+      "slug": "corsola",
+      "name": "Corsola",
+      "image": "assets/pokemon/222.png",
+      "sprite": "assets/sprites/222.png"
+    },
+    {
+      "id": 223,
+      "slug": "remoraid",
+      "name": "Remoraid",
+      "image": "assets/pokemon/223.png",
+      "sprite": "assets/sprites/223.png"
+    },
+    {
+      "id": 224,
+      "slug": "octillery",
+      "name": "Octillery",
+      "image": "assets/pokemon/224.png",
+      "sprite": "assets/sprites/224.png"
+    },
+    {
+      "id": 225,
+      "slug": "delibird",
+      "name": "Delibird",
+      "image": "assets/pokemon/225.png",
+      "sprite": "assets/sprites/225.png"
+    },
+    {
+      "id": 226,
+      "slug": "mantine",
+      "name": "Mantine",
+      "image": "assets/pokemon/226.png",
+      "sprite": "assets/sprites/226.png"
+    },
+    {
+      "id": 227,
+      "slug": "skarmory",
+      "name": "Skarmory",
+      "image": "assets/pokemon/227.png",
+      "sprite": "assets/sprites/227.png"
+    },
+    {
+      "id": 228,
+      "slug": "houndour",
+      "name": "Houndour",
+      "image": "assets/pokemon/228.png",
+      "sprite": "assets/sprites/228.png"
+    },
+    {
+      "id": 229,
+      "slug": "houndoom",
+      "name": "Houndoom",
+      "image": "assets/pokemon/229.png",
+      "sprite": "assets/sprites/229.png"
+    },
+    {
+      "id": 230,
+      "slug": "kingdra",
+      "name": "Kingdra",
+      "image": "assets/pokemon/230.png",
+      "sprite": "assets/sprites/230.png"
+    },
+    {
+      "id": 231,
+      "slug": "phanpy",
+      "name": "Phanpy",
+      "image": "assets/pokemon/231.png",
+      "sprite": "assets/sprites/231.png"
+    },
+    {
+      "id": 232,
+      "slug": "donphan",
+      "name": "Donphan",
+      "image": "assets/pokemon/232.png",
+      "sprite": "assets/sprites/232.png"
+    },
+    {
+      "id": 233,
+      "slug": "porygon2",
+      "name": "Porygon2",
+      "image": "assets/pokemon/233.png",
+      "sprite": "assets/sprites/233.png"
+    },
+    {
+      "id": 234,
+      "slug": "stantler",
+      "name": "Stantler",
+      "image": "assets/pokemon/234.png",
+      "sprite": "assets/sprites/234.png"
+    },
+    {
+      "id": 235,
+      "slug": "smeargle",
+      "name": "Smeargle",
+      "image": "assets/pokemon/235.png",
+      "sprite": "assets/sprites/235.png"
+    },
+    {
+      "id": 236,
+      "slug": "tyrogue",
+      "name": "Tyrogue",
+      "image": "assets/pokemon/236.png",
+      "sprite": "assets/sprites/236.png"
+    },
+    {
+      "id": 237,
+      "slug": "hitmontop",
+      "name": "Hitmontop",
+      "image": "assets/pokemon/237.png",
+      "sprite": "assets/sprites/237.png"
+    },
+    {
+      "id": 238,
+      "slug": "smoochum",
+      "name": "Smoochum",
+      "image": "assets/pokemon/238.png",
+      "sprite": "assets/sprites/238.png"
+    },
+    {
+      "id": 239,
+      "slug": "elekid",
+      "name": "Elekid",
+      "image": "assets/pokemon/239.png",
+      "sprite": "assets/sprites/239.png"
+    },
+    {
+      "id": 240,
+      "slug": "magby",
+      "name": "Magby",
+      "image": "assets/pokemon/240.png",
+      "sprite": "assets/sprites/240.png"
+    },
+    {
+      "id": 241,
+      "slug": "miltank",
+      "name": "Miltank",
+      "image": "assets/pokemon/241.png",
+      "sprite": "assets/sprites/241.png"
+    },
+    {
+      "id": 242,
+      "slug": "blissey",
+      "name": "Blissey",
+      "image": "assets/pokemon/242.png",
+      "sprite": "assets/sprites/242.png"
+    },
+    {
+      "id": 243,
+      "slug": "raikou",
+      "name": "Raikou",
+      "image": "assets/pokemon/243.png",
+      "sprite": "assets/sprites/243.png"
+    },
+    {
+      "id": 244,
+      "slug": "entei",
+      "name": "Entei",
+      "image": "assets/pokemon/244.png",
+      "sprite": "assets/sprites/244.png"
+    },
+    {
+      "id": 245,
+      "slug": "suicune",
+      "name": "Suicune",
+      "image": "assets/pokemon/245.png",
+      "sprite": "assets/sprites/245.png"
+    },
+    {
+      "id": 246,
+      "slug": "larvitar",
+      "name": "Larvitar",
+      "image": "assets/pokemon/246.png",
+      "sprite": "assets/sprites/246.png"
+    },
+    {
+      "id": 247,
+      "slug": "pupitar",
+      "name": "Pupitar",
+      "image": "assets/pokemon/247.png",
+      "sprite": "assets/sprites/247.png"
+    },
+    {
+      "id": 248,
+      "slug": "tyranitar",
+      "name": "Tyranitar",
+      "image": "assets/pokemon/248.png",
+      "sprite": "assets/sprites/248.png"
+    },
+    {
+      "id": 249,
+      "slug": "lugia",
+      "name": "Lugia",
+      "image": "assets/pokemon/249.png",
+      "sprite": "assets/sprites/249.png"
+    },
+    {
+      "id": 250,
+      "slug": "ho-oh",
+      "name": "Ho-Oh",
+      "image": "assets/pokemon/250.png",
+      "sprite": "assets/sprites/250.png"
+    },
+    {
+      "id": 251,
+      "slug": "celebi",
+      "name": "Celebi",
+      "image": "assets/pokemon/251.png",
+      "sprite": "assets/sprites/251.png"
+    }
+  ]
+}

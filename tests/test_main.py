@@ -24,9 +24,30 @@ def test_main_writes_generation(monkeypatch: pytest.MonkeyPatch, capsys: pytest.
         calls.append(gen)
         return [{"id": 1}]
 
-    monkeypatch.setattr(sys, "argv", ["main.py", "--gen", "2"])
+    monkeypatch.setattr(sys, "argv", ["main.py", "--gen", "2", "5"])
     monkeypatch.setattr(app, "build_generation", fake_build)
     monkeypatch.setattr(app, "write_generation_json", lambda gen, entries, web: Path("out.json"))
+    monkeypatch.setattr(app, "build_dex", lambda gen, fetch: [{"id": 1}, {"id": 2}])
+    monkeypatch.setattr(app, "write_dex_json", lambda gen, entries, web: Path("dex.json"))
     app.main()
-    assert calls == [2]
-    assert capsys.readouterr().out == "Wrote 1 entries to out.json\n"
+    assert calls == [2, 5]
+    assert capsys.readouterr().out == "Wrote 1 entries to out.json\nWrote 2 entries to dex.json\n" * 2
+
+
+def test_main_defaults_to_all_generations(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Check main() fetches generations 1-9 when --gen is omitted.
+
+    Args:
+        monkeypatch: Pytest fixture for patching argv and network calls (MonkeyPatch).
+
+    Returns:
+        None.
+    """
+    calls: list[int] = []
+    monkeypatch.setattr(sys, "argv", ["main.py"])
+    monkeypatch.setattr(app, "build_generation", lambda gen, *_: calls.append(gen) or [])
+    monkeypatch.setattr(app, "write_generation_json", lambda gen, entries, web: Path("out.json"))
+    monkeypatch.setattr(app, "build_dex", lambda gen, fetch: [])
+    monkeypatch.setattr(app, "write_dex_json", lambda gen, entries, web: Path("dex.json"))
+    app.main()
+    assert calls == list(range(1, 10))

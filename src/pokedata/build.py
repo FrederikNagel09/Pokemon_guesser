@@ -16,6 +16,7 @@ class PokemonEntry(TypedDict):
     slug: str
     name: str
     image: str
+    sprite: str
 
 
 def species_ids(generation_json: dict[str, Any]) -> list[int]:
@@ -60,14 +61,27 @@ def artwork_url(pokemon_json: dict[str, Any]) -> str:
     return str(url)
 
 
+def sprite_url(pokemon_json: dict[str, Any]) -> str | None:
+    """Get the small (96 px) front sprite URL from a /pokemon response.
+
+    Args:
+        pokemon_json: Parsed /pokemon/{id} response (dict).
+
+    Returns:
+        Sprite URL, or None if PokéAPI has none (str | None).
+    """
+    url = pokemon_json["sprites"].get("front_default")
+    return str(url) if url else None
+
+
 def build_generation(gen: int, fetch: Fetch, download: Download, web_dir: Path) -> list[PokemonEntry]:
-    """Fetch a generation, download its artwork and return the entries.
+    """Fetch a generation, download its artwork and sprites and return the entries.
 
     Args:
         gen: Generation number (int).
         fetch: Returns parsed JSON for a URL (Callable[[str], dict]).
         download: Saves a URL to a path (Callable[[str, Path], None]).
-        web_dir: Root of the web app; images go in assets/pokemon/ (Path).
+        web_dir: Root of the web app; images go in assets/pokemon/, sprites in assets/sprites/ (Path).
 
     Returns:
         Entries sorted by id (list[PokemonEntry]).
@@ -78,7 +92,12 @@ def build_generation(gen: int, fetch: Fetch, download: Download, web_dir: Path) 
         pokemon = fetch(f"{API}/pokemon/{pid}")
         image = f"assets/pokemon/{pid}.png"
         download(artwork_url(pokemon), web_dir / image)
-        entries.append({"id": pid, "slug": str(species["name"]), "name": english_name(species), "image": image})
+        # Pokédex grid uses the small sprite; fall back to the artwork if there is none
+        small = sprite_url(pokemon)
+        sprite = f"assets/sprites/{pid}.png" if small else image
+        if small:
+            download(small, web_dir / sprite)
+        entries.append({"id": pid, "slug": str(species["name"]), "name": english_name(species), "image": image, "sprite": sprite})
     return entries
 
 
